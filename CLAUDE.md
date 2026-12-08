@@ -46,7 +46,7 @@ zero complacência, apontar caminho melhor quando existir, antecipar falhas, ser
 
 ## 2. Escopo completo do projeto
 
-### Páginas (11)
+### Páginas (10)
 1. Home (destaques, notícias, eventos, CTAs)
 2. Sobre Nós
 3. Seja Corretor Associado (benefícios PF × PJ + formulário de adesão)
@@ -55,9 +55,11 @@ zero complacência, apontar caminho melhor quando existir, antecipar falhas, ser
 6. Calendário de Eventos (inscrição integrada)
 7. Notícias do Mercado (blog dinâmico)
 8. Seguradoras Parceiras
-9. Certificado Digital
-10. Seguro de Vida
-11. Revistas (acervo com download)
+9. Seguro de Vida (dentro de Convênios e benefícios, `beneficios.html#oxxy`)
+10. Revistas (acervo com download)
+
+~~Certificado Digital~~ saiu do escopo em 08/12/2026: o cliente informou que o Sincor SC não trabalha com certificado
+digital (tirado da Home, dos menus e da tabela PF × PJ).
 
 ### Funcionalidades
 - **Área do associado:** login próprio, cadastro único, painel do associado, conteúdo privado (circulares, documentos).
@@ -228,6 +230,35 @@ zero complacência, apontar caminho melhor quando existir, antecipar falhas, ser
 >   (4) Home, herdado do código recebido: "+ R$ 4,8 Mil"/"+ R$ 9,5 Mil" sem fonte, títulos de vídeos da TV e a lista
 >   "Seguradoras Parceiras" (inclui "HDI / YELUM", "MAPFRE / SULAMÉRICA") não batem com o material do cliente;
 >   (5) "aos nossos filhos" virou "para os nossos filhos" em Quem somos (troca de estilo, não de erro).
+
+> **Correções do cliente, banners e convênios (08/12):**
+> - **Documento HOME.docx aplicado:** saiu a faixa "+ R$ 4,8 Mil / + R$ 9,5 Mil" (sem fonte; o cliente perguntou de onde
+>   vinham) e a foto de banco; no lugar, só dados reais: "65 anos" (1961 a 2026) e "9 regionais". **Certificado Digital
+>   saiu da Home, dos menus, da tabela PF × PJ e do escopo** ("não trabalhamos com certificado digital"). Pilar 03 passou a
+>   "Seguro de Vida" (o cliente pediu para tirar RC). Pilar 04 com o texto novo da rede de convênios. Pilar 05 virou o
+>   Multicálculo. "Contribuição Associativa" (cartão e menu) leva ao portal de pagamento
+>   `sc.sindicloud.com.br/Checkout/...` (nova aba) até existir a área do corretor.
+> - **Revista Nº 18, dezembro/2026** ("Melhores do Ano 2026: Mercado Segurador Catarinense") como edição mais recente,
+>   capa tirada do próprio FlipHTML5.
+> - **Banners: 8 no carrossel de campanhas**, os 3 que faltavam vêm do original, cada um levando ao conteúdo no nosso site:
+>   Multicálculo → `multicalculo.html` (apresentação, os 3 planos, PDF oficial em `documentos/`, formulário do original
+>   enviado por `enviar-solicitacao.php`, tipo `multicalculo`); Uniodonto → `beneficios.html#uniodonto`;
+>   ENS → `beneficios.html#ens` (conteúdo do programa ENS+, tirado de ens.edu.br/programa-de-fidelidade).
+> - **Convênios e benefícios (`beneficios.html`)**: as 3 páginas de convênios do original (Estaduais, Regionais Oeste e
+>   Regionais Vale do Itajaí, 28 convênios) numa página só, com atalhos por região, cartão por convênio, "Mais informações"
+>   recolhido e contatos clicáveis. Os benefícios dos banners (Multicálculo, ENS, Uniodonto) e o seguro de vida incluso
+>   (Oxxy) aparecem em destaque (cartão marinho). **Fonte única: `site/tools/convenios.json`** + `node site/tools/convenios.mjs`
+>   (escreve entre `<!-- conv:nav -->` e `<!-- conv:lista -->`). Menu "Todos os Benefícios", "Seguro de Vida" e rodapé
+>   apontam para ela; a seção de benefícios da Home ganhou "Ver todos os convênios".
+>   **Ficaram de fora de propósito** (lista em `_fora_da_pagina` no JSON): AKAD RC (o cliente pediu para tirar RC),
+>   o Multicálculo antigo (Virtual, R$ 96 por acesso), MySeg (no original só há uma imagem, sem texto) e a promoção
+>   SincorPrev "até 31/12/2014". Proposta do SincorPrev hospedada em `documentos/` (cópia exata, PDF de 2015).
+> - **Rede:** o ambiente da sessão ganhou `online.fliphtml5.com`, `ens.edu.br`, `www.ens.edu.br` e `prdapi.ens.edu.br`.
+> - **A confirmar com o cliente:** (1) Uniodonto: a página do original diz ANS 34220-3 e a arte do banner diz
+>   "ANS – Nº 41.562-6" (a página mantém o texto do original); (2) se "Área do Associado" também deve ir ao Sindicloud;
+>   (3) convênios possivelmente vencidos ou desatualizados no original: Top Wellness ("validade de 3 meses"), preços da
+>   Academia Mega e do Top Wellness, telefones de 8 dígitos sem o 9 (Global Serviços, Stampa, Top Wellness), tabela do
+>   CFP da Clínica Oliveira; (4) o formulário do Multicálculo vai para administrativo@sincor-sc.com.br.
 
 Fase atual: **site oficial em construção em `site/`** (HTML + Tailwind compilado + PHP na Hostinger, sem banco de dados
 por enquanto), publicado na prévia `lightcoral-dolphin-948661.hostingersite.com`, que o Richard manda ao cliente a cada

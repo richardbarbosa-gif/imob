@@ -1,0 +1,370 @@
+{
+  "_como_usar": "Fonte única de beneficios.html. Conteúdo das páginas Convênios Estaduais, Convênios Regionais - Oeste e Convênios Regionais - Vale do Itajaí do site original (https://sincor-sc.com.br/beneficios/), com a ortografia corrigida e sem mudar o sentido; ENS+ vem de https://ens.edu.br/programa-de-fidelidade e a Uniodonto PJ do banner oficial do Sincor SC. Novo convênio: acrescente um item em 'parceiros' da categoria certa e rode `node site/tools/convenios.mjs` e depois `cd site/tools && npm run publicar`. Contatos: tipo tel, whats, email, site ou texto.",
+  "_fora_da_pagina": [
+    "AKAD Seguros, Seguro RC Corretor de Seguros: o cliente pediu para tirar RC (documento de 08/12/2026).",
+    "Multicálculo antigo (Virtual Softwares, R$ 96,00 por acesso, nove seguradoras): substituído pelo Multicálculo Sincor/SC de 2026 (multicalculo.html).",
+    "MySeg: no original só existe a imagem de e-mail marketing, sem texto. Entra quando o cliente enviar o conteúdo.",
+    "Mapfre SincorPrev: saiu só a frase do aporte de R$ 500,00 para adesões até 31/12/2014 (promoção encerrada)."
+  ],
+  "grupos": [
+    {
+      "id": "estaduais",
+      "titulo": "Convênios estaduais",
+      "descricao": "Valem para os associados de todo o Estado de Santa Catarina.",
+      "categorias": [
+        {
+          "id": "servicos",
+          "titulo": "Serviços para a corretora",
+          "parceiros": [
+            {
+              "id": "cbcor",
+              "nome": "CBCor: Clube de Benefícios dos Corretores de Seguros",
+              "rotulo": "Clube de benefícios",
+              "resumo": "A Fenacor e os Sincors criaram uma Central de Gestão de Serviços, Benefícios e Negócios para levar diferenciais competitivos ao dia a dia do corretor. Um dos projetos é o CBCor.",
+              "destaques": ["Mais de 930 lojas e comércios on-line", "Sem custo de manutenção da plataforma", "Cashback: conta individual para usar em compras futuras"],
+              "detalhes": [
+                { "p": "Corretoras e corretores de seguros associados, experimentem este benefício feito sob medida para vocês." },
+                { "p": "Por tudo o que tem ocorrido ultimamente, temos cada dia mais a certeza de que é necessário diversificar a nossa atuação e fidelizar as nossas compras e os nossos clientes, otimizando os nossos ganhos e adquirindo uma vantagem “plus” com isso." }
+              ],
+              "contatos": [{ "tipo": "site", "valor": "https://www.cbcorretor.org.br", "rotulo": "cbcorretor.org.br" }]
+            },
+            {
+              "id": "socium",
+              "nome": "Socium Contabilidade",
+              "rotulo": "Consultoria contábil",
+              "resumo": "Qualquer dúvida ou orientação contábil, fiscal ou trabalhista pode ser esclarecida pela Socium Contabilidade.",
+              "detalhes": [{ "p": "Em caso de necessidade, entre em contato com o Sincor-SC." }],
+              "contatos": [{ "tipo": "tel", "valor": "(47) 3326-8894" }, { "tipo": "email", "valor": "administrativo@sincor-sc.com.br" }]
+            },
+            {
+              "id": "oliveira-carvalho",
+              "nome": "Oliveira & Carvalho Auditoria e Consultoria",
+              "rotulo": "Consultoria tributária",
+              "resumo": "Os associados do Sincor-SC têm condições especiais em projetos de recuperação de impostos, com a parceria entre o Sincor-SC e a Oliveira & Carvalho Auditoria e Consultoria Tributária.",
+              "destaques": ["Recuperação de créditos previdenciários", "Recuperação de INSS por serviços de cooperativas", "Recuperação de INSS para corretoras de seguros", "Recuperação de COFINS para corretoras de seguros"],
+              "detalhes": [
+                { "p": "A Oliveira & Carvalho é formada por uma equipe de tributaristas, gestores, ex-auditores fiscais e professores da FGV, PUC e IBMEC, comprometidos em apoiar empresas, prestando consultoria tributária de elevada qualidade. Conheça os serviços que podem ajudar a sua empresa a gerar caixa por meio da recuperação de tributos e também proteger o seu patrimônio em relação a riscos fiscais." },
+                { "titulo": "Recuperação de créditos previdenciários", "p": "O projeto consiste na análise das folhas de pagamento dos últimos 5 anos e na elaboração de relatório que classifica as verbas (rubricas) pagas em relação às possibilidades de sua recuperação. São 3 categorias: prováveis de recuperação, possíveis de recuperação e de recuperação remota. A Oliveira & Carvalho orienta e acompanha a recuperação das verbas prováveis de forma administrativa (a média de recuperação nessa etapa é de 2 folhas de pagamento e o início da utilização do crédito é imediato). Pode-se entrar com a ação para discutir rubricas classificadas como possíveis." },
+                { "titulo": "Recuperação de INSS por serviços de cooperativas", "p": "Até agora, as empresas que contratavam serviços de cooperativas eram obrigadas a recolher 15% de INSS sobre esses valores. Recentemente, o STF declarou a inconstitucionalidade da contribuição previdenciária sobre os serviços prestados por cooperativas de trabalho. O projeto busca recuperar o que foi pago indevidamente pela empresa nos últimos 60 meses sobre as faturas de serviço emitidas por cooperativas de trabalho. O recolhimento feito até agora gera um crédito que pode ser compensado imediatamente." },
+                { "titulo": "Recuperação de INSS para corretoras de seguros", "p": "O projeto consiste na análise das folhas de pagamento dos últimos 5 anos e na elaboração de relatório contendo os valores passíveis de recuperação referentes ao adicional de 2,5% na alíquota de INSS pago pela empresa. A Oliveira & Carvalho orienta e acompanha a recuperação das verbas de forma administrativa (a média de recuperação nessa etapa é de 3 folhas de pagamento e o início da utilização do crédito é imediato)." },
+                { "titulo": "Recuperação de COFINS para corretoras de seguros", "p": "As corretoras de seguros usualmente pagam 4% de COFINS, por equiparação às instituições financeiras. No entanto, o STJ descaracterizou as corretoras de seguros como instituições financeiras; assim, deveriam pagar 3% de COFINS. O projeto estabelece a recuperação dos valores pagos nos últimos 5 anos." },
+                { "titulo": "Endereços", "lista": ["Rio de Janeiro: Av. das Américas, nº 3.500, sl. 615, Ed. Londres, Condomínio Le Monde, Barra da Tijuca, Rio de Janeiro/RJ", "São Paulo: Av. Dr. Marcos Penteado de Ulhôa Rodrigues, nº 1.119, Grupo 601, Office Tamboré, Tamboré, Alphaville/SP"] }
+              ],
+              "contatos": [{ "tipo": "tel", "valor": "(21) 3591-8666", "rotulo": "(21) 3591-8666 · Rio de Janeiro" }, { "tipo": "tel", "valor": "(11) 2970-1510", "rotulo": "(11) 2970-1510 · São Paulo" }, { "tipo": "site", "valor": "https://www.oliveiraecarvalho.com.br", "rotulo": "oliveiraecarvalho.com.br" }]
+            },
+            {
+              "id": "global-servicos",
+              "nome": "Global Serviços",
+              "rotulo": "Consultoria de sinistros",
+              "resumo": "Especialista em soluções ligadas à área de sinistros e de levantamento de provas, com parceria firmada com o Sincor-SC. Atende todo o Estado de Santa Catarina e, eventualmente, outras regiões.",
+              "destaques": ["Cobrança administrativa/amigável do valor da franquia paga pelo segurado (dependendo da região do Estado)", "Levantamento de provas em acidentes de trânsito", "Levantamento de provas para ações de cobrança e regressivas (ressarcimento)", "Negociação de despesas médico-hospitalares"],
+              "detalhes": [
+                { "p": "Prezado corretor: oportunize soluções para as necessidades dos seus clientes!" },
+                { "p": "É sabido que nem todo segurado mantém seguro total do seu patrimônio móvel ou imóvel. É muito comum ouvir que determinado segurado mantém seguro total apenas de parte da sua frota (bens móveis) ou dos seus bens imóveis. Foi pensando nisso que a Global Serviços, preocupada com o bem-estar e a segurança financeira dos clientes do corretor (segurado), e não só dele, mas também dos reclamantes/terceiros, oportuniza soluções, que por sua vez darão os subsídios técnicos para as mais diversas situações." },
+                { "p": "Em regra, todo segurado preocupado em proteger o seu patrimônio contrata seguro. Mesmo assim, estará sujeito à limitação da indenização pela importância segurada contratada, em especial a verba de Responsabilidade Civil Facultativa. Ou, ainda, por inúmeras questões particulares, dispõe apenas de seguro para parte do seu patrimônio e/ou da frota segurada. E a frota não segurada? Pode, sim, o segurado ser compelido a uma indenização decorrente de eventual sinistro por culpa sua ou, ainda, ser vítima de acidente e precisar se ressarcir por isso. Para isso, faz-se necessária a coleta de elementos e provas, que tanto servirão para compor o conjunto probatório para a cobrança de determinado prejuízo quanto para demonstrar de forma clara e robusta o afastamento da sua responsabilidade naquele sinistro." },
+                { "p": "Nosso lema/objetivo: agir com responsabilidade, de modo a conquistar e manter a confiança, usando as informações recebidas exclusivamente no exercício da prestação de serviços oportunizada, trazendo comodidade, agilidade, segurança, eficácia e profissionalismo no atendimento. Visão da empresa: a constante inovação e a qualidade do serviço são a nossa prioridade. Missão: prezar pelo respeito ao direito alheio, sempre com imparcialidade, orientando-se por princípios de ética e justiça." },
+                { "titulo": "Todos os serviços oportunizados", "lista": ["Cobrança administrativa/amigável do valor da franquia paga pelo segurado (dependendo da região do Estado)", "Levantamento de provas em acidentes de trânsito", "Levantamento de provas para ações de cobrança e regressivas (ressarcimento)", "Levantamento da documentação e elaboração do cálculo para cobrança de “lucros cessantes” e/ou “danos emergentes”, seja para atender à necessidade do terceiro/reclamante, seja para o segurado que possui seguro total, sempre que a culpa recair sobre terceiro", "Levantamento de lesões e/ou pré-existência de doenças não correlacionadas ao acidente, em ações de acidente de trânsito, trabalhistas, entre outras ações correlatas", "Busca de documentos diversos junto a cartórios, hospitais, órgãos policiais e públicos em geral", "Levantamento e localização de testemunhas para outras ações indenizatórias", "Acompanhamento de vítimas de acidente: atenção à vítima por meio de visita e acompanhamento do quadro das lesões sofridas, minimizando a hipótese de indenização por dano moral", "Negociação de despesas médico-hospitalares", "Parceria com perícias técnicas em geral (documental, grafotécnica, nexo causal em acidente de trânsito, perícia judicial e assistência técnica na área de propriedade industrial, entre outras áreas)", "Busca e localização de bens móveis e imóveis para ações de conhecimento e/ou processos de execução"] },
+                { "p": "Aliado ao conhecimento técnico na área de seguros, os sócios Adilson Glau e Fernando Franz Isleb têm formação na área de Direito. A formação, aliada à experiência e ao conhecimento técnico no levantamento de provas, é o nosso diferencial para atender às necessidades dos clientes dos corretores e/ou dos advogados destes." }
+              ],
+              "contatos": [{ "tipo": "texto", "valor": "Blumenau/SC · Contato: Adilson Glau" }, { "tipo": "tel", "valor": "(47) 3325-7878" }, { "tipo": "texto", "valor": "9187-2959", "icone": "tel" }, { "tipo": "email", "valor": "adilson.glob@terra.com.br" }]
+            },
+            {
+              "id": "regulacorr",
+              "nome": "Regulacorr: atendimento de sinistros para corretores",
+              "rotulo": "Consultoria de sinistros",
+              "resumo": "Há mais de 25 anos no atendimento de sinistros no mercado segurador. Terceiriza os sinistros da corretora, desde a abertura junto à seguradora do cliente sinistrado até a finalização do processo de indenização.",
+              "destaques": ["Atende todos os ramos", "Abertura do sinistro e agendamento de vistoria", "Montagem do processo e tratativas com a seguradora", "O corretor reduz custos e foca na venda de seguros"],
+              "detalhes": [
+                { "p": "Nosso objetivo é fazer uma parceria com as corretoras, resolvendo a parte burocrática quando ocorre algum sinistro. Dessa maneira, os corretores podem diminuir os seus custos e focar na venda de seguros." },
+                { "titulo": "O que fazemos", "lista": ["Contato com o segurado sinistrado e/ou terceiro", "Orientação em relação aos procedimentos a serem adotados", "Abertura do sinistro junto à seguradora/agendamento de vistoria", "Análise da causa para enquadramento da cobertura", "Solicitação dos documentos necessários para a regulação conforme o ramo", "Análise de documentos e montagem do processo", "Envio dos documentos para a seguradora", "Tratativas com a seguradora/acompanhamento/cobrança do processo", "Análise do valor a ser indenizado ao cliente", "Envio à seguradora da autorização para depósito em conta corrente do segurado"] },
+                { "titulo": "Ramos atendidos", "lista": ["Automóveis", "Residencial", "Condomínio", "Empresarial", "Riscos Diversos", "Riscos de Engenharia", "Riscos Rurais: equipamentos agrícolas", "Penhor Rural", "Riscos Nomeados e Operacionais", "Responsabilidade Civil Geral", "Transportes", "Vida", "Fiança"] }
+              ],
+              "contatos": [{ "tipo": "texto", "valor": "Eng.º Edson Juliano" }, { "tipo": "tel", "valor": "(47) 3642-8584" }, { "tipo": "tel", "valor": "(47) 98495-7958" }, { "tipo": "site", "valor": "https://www.regulacorr.com/", "rotulo": "regulacorr.com" }]
+            },
+            {
+              "id": "assessoria-juridica",
+              "nome": "Assessoria jurídica do Sincor-SC",
+              "rotulo": "Jurídico",
+              "resumo": "Todas as quartas-feiras, das 9h30 às 11h30, o assessor jurídico do Sincor-SC, Dr. Marcelo Roberto Tomaz, atende os corretores associados na sede, por telefone ou pessoalmente.",
+              "contatos": [{ "tipo": "email", "valor": "juridico@sincor-sc.com.br" }, { "tipo": "tel", "valor": "(47) 3326-8894" }]
+            }
+          ]
+        },
+        {
+          "id": "tecnologia",
+          "titulo": "Sistemas e tecnologia",
+          "parceiros": [
+            {
+              "id": "multicalculo",
+              "nome": "Multicálculo Sincor SC",
+              "rotulo": "Novidade",
+              "destaque": true,
+              "resumo": "A plataforma exclusiva de multicálculo e gestão operacional para os associados, em parceria com a Gerencía Sistemas. Planos a partir de R$ 69,90 por mês.",
+              "destaques": ["Multicálculo de seguros", "Cadastro ilimitado de clientes, produtores e colaboradores", "Controle de propostas e apólices, agenda de renovações e relatórios"],
+              "cta": { "href": "multicalculo.html", "texto": "Conhecer o Multicálculo" }
+            },
+            {
+              "id": "ediweb",
+              "nome": "EdiWeb",
+              "rotulo": "Sistema para corretoras",
+              "resumo": "Avaliação gratuita. Depois do período de avaliação, você mesmo pode fazer a sua assinatura do Sistema EdiWeb e aproveitar 10% de desconto por ser associado ao Sincor SC.",
+              "destaques": ["10% de desconto para associados", "Período de avaliação gratuito"],
+              "contatos": [{ "tipo": "site", "valor": "https://www.ediweb.com.br/", "rotulo": "ediweb.com.br" }]
+            },
+            {
+              "id": "iseg",
+              "nome": "iSeg",
+              "rotulo": "Aplicativo gratuito",
+              "resumo": "O Sincor-SC aderiu ao iSeg, aplicativo para tablets, notebooks e desktops, totalmente gratuito para os corretores de seguros, que reúne informações atualizadas sobre produtos, serviços, circulares das empresas, revistas especializadas e informativos do mercado de seguros.",
+              "detalhes": [
+                { "p": "O aplicativo possui uma área denominada Sincor, onde o corretor de seguros catarinense terá disponível, a qualquer momento e em qualquer lugar, um material elaborado pelo Sincor-SC, com orientações importantes para o exercício da profissão e outras informações relevantes." },
+                { "p": "Com essa ferramenta, o corretor pode localizar, consultar e conhecer em detalhes os principais produtos e serviços das melhores seguradoras e prestadoras de serviços. Pode também usar essas apresentações, personalizadas com a logomarca da sua corretora, para ajudar na venda desses produtos e serviços, transmitindo aos clientes uma imagem de elevado profissionalismo e capacitação." },
+                { "p": "Não perca tempo: baixe agora mesmo o aplicativo iSeg nos computadores e tablets da sua corretora e comece a usá-lo no seu dia a dia." }
+              ],
+              "contatos": [{ "tipo": "site", "valor": "https://www.iconeseg.com.br/", "rotulo": "iconeseg.com.br" }]
+            },
+            {
+              "id": "virtual",
+              "nome": "Virtual: gestão de seguros",
+              "rotulo": "Sistema para corretoras",
+              "resumo": "Empresa especializada em tecnologia para corretoras de seguros, com experiência desde 1993 no desenvolvimento de sistemas. Atende a distância mais de 17 estados, do Rio Grande do Sul ao Rio Grande do Norte.",
+              "contatos": [{ "tipo": "texto", "valor": "Rua Mato Grosso, 26, Uvaranas, 84025-350, Ponta Grossa/PR" }, { "tipo": "texto", "valor": "Capitais e regiões: 4062-0660, ramal 2324", "icone": "tel" }, { "tipo": "tel", "valor": "(42) 3225-1129" }, { "tipo": "site", "valor": "https://virtual.inf.br/portal/index.php/modulo-web/gestao-de-seguros", "rotulo": "virtual.inf.br" }]
+            }
+          ]
+        },
+        {
+          "id": "educacao",
+          "titulo": "Lazer e educação",
+          "parceiros": [
+            {
+              "id": "ens",
+              "nome": "ENS+: programa de fidelidade da ENS",
+              "rotulo": "Escola de Negócios e Seguros",
+              "destaque": true,
+              "resumo": "Parceria Sincor & ENS: 40% de desconto direto nos cursos da ENS para associados, e 20% de desconto para quem você indicar.",
+              "destaques": ["40% de desconto em graduação, pós-graduação, MBAs executivos, qualificações e certificações (exceto Imersões Internacionais)", "20% de desconto para quem você indicar, sem limite de indicações", "Corretora associada (PJ): colaboradores participam gratuitamente das qualificações e recebem o certificado com 25% de desconto"],
+              "detalhes": [
+                { "titulo": "Como funciona", "lista": ["Associe-se ao Sincor: torne-se um corretor associado e tenha acesso aos benefícios exclusivos do programa.", "Inscreva-se no ENS+: faça o seu cadastro no Programa Fidelidade.", "Desconto direto e indicação: 40% de desconto direto nos cursos da ENS e indicação de outras pessoas com 20% de desconto."] },
+                { "titulo": "Exemplo ilustrativo da ENS", "p": "Curso de R$ 1.000,00, com 40% de desconto para associados (R$ 400,00): valor final de R$ 600,00." },
+                { "titulo": "Condições", "lista": ["Exceto treinamentos no exterior, sujeitos à disponibilidade de vagas.", "Descontos não cumulativos com outras campanhas de desconto da ENS.", "Nos MBAs, o desconto é sobre o preço total do produto; nas graduações, sobre o preço semestral.", "O percentual varia de acordo com o desconto concedido para o pagamento à vista dos cursos em oferta."] },
+                { "titulo": "Quem pode participar", "p": "Todos os corretores de seguros associados ao Sincor, em dia com as contribuições e com cadastro ativo. A indicação é feita na plataforma on-line do ENS+, na opção “Indicação”, e pode ser de qualquer pessoa, associada ao Sincor ou não." }
+              ],
+              "contatos": [{ "tipo": "site", "valor": "https://ens.vc/parceria-sincor", "rotulo": "Cursos da parceria" }, { "tipo": "tel", "valor": "0800 025 3322", "rotulo": "ENS: 0800 025 3322" }],
+              "cta": { "href": "https://fidelidade.ens.edu.br/login", "texto": "Entrar no portal ENS+", "externo": true }
+            },
+            {
+              "id": "cartao-do-empresario",
+              "nome": "Cartão do Empresário: Sesc e Senac",
+              "rotulo": "FecomércioSC",
+              "resumo": "O Sincor-SC, em parceria com a FecomércioSC, estende os benefícios do Sesc e do Senac aos corretores de seguros, seus sócios e dependentes. R$ 20,00 por usuário.",
+              "cta": { "href": "cartao-do-empresario.html", "texto": "Ver o passo a passo e pedir o cartão" }
+            },
+            {
+              "id": "sesc",
+              "nome": "Sesc: cadastro dos colaboradores das corretoras",
+              "rotulo": "Lazer",
+              "resumo": "Os funcionários com carteira assinada das corretoras filiadas ao Sincor-SC são atendidos pelo Sesc SC na categoria Trabalhador do comércio de bens, serviços e turismo, e podem incluir dependentes, com acesso aos benefícios em todo o Brasil. O cartão é gratuito para titular e dependentes.",
+              "destaques": ["Gratuito para titular e dependentes", "Dependentes: pais, filhos até 21 anos (ou 24, se estudantes), cônjuge ou companheiro, netos e avós"],
+              "detalhes": [
+                { "p": "O Sincor-SC é vinculado à Fenacor (Federação Nacional dos Corretores de Seguros Privados e de Resseguros), entidade filiada à Confederação Nacional do Comércio (CNC). Por isso, o Sesc SC atende os funcionários das corretoras de seguros filiadas." },
+                { "p": "No caso dos corretores de seguros autônomos, a habilitação no Sesc só pode ser feita na categoria Público em Geral, pois eles não são empregados nem aposentados de empresas enquadradas no plano do comércio. Os associados que já têm a carteira na categoria Público em Geral podem pedir a alteração para o plano completo de benefícios que o Sesc oferece em nível nacional." },
+                { "titulo": "Documentos para fazer o cartão (filiado ao Sincor-SC, com carteira assinada)", "lista": ["Declaração do Sincor-SC comprovando que a corretora está em dia com a contribuição social", "Carteira de trabalho", "Último contracheque", "CPF", "Carteira de identidade", "Comprovante de residência", "Foto atualizada (será devolvida)"] },
+                { "p": "Procure a unidade do Sesc mais próxima do seu domicílio e faça a adesão ao plano completo de benefícios." }
+              ],
+              "contatos": [{ "tipo": "site", "valor": "https://www.sesc-sc.com.br/", "rotulo": "Unidades do Sesc SC" }]
+            },
+            {
+              "id": "senac",
+              "nome": "Senac/SC",
+              "rotulo": "Educação",
+              "resumo": "Associados do Sincor-SC, seus dependentes e colaboradores podem usar tudo o que o Serviço Nacional de Aprendizagem Comercial (Senac/SC) oferece, com descontos nos cursos das 29 unidades distribuídas pelo Estado.",
+              "detalhes": [{ "p": "Para usar o desconto, envie um e-mail ao Sincor-SC pedindo a autorização, que deve ser apresentada no Senac no momento da matrícula. Em caso de dúvidas, fale com o Sincor-SC pelo telefone." }],
+              "contatos": [{ "tipo": "email", "valor": "administrativo@sincor-sc.com.br" }, { "tipo": "tel", "valor": "(47) 3326-8894" }, { "tipo": "site", "valor": "https://portal.sc.senac.br/", "rotulo": "sc.senac.br" }]
+            }
+          ]
+        },
+        {
+          "id": "saude",
+          "titulo": "Saúde, beleza e bem-estar",
+          "parceiros": [
+            {
+              "id": "uniodonto",
+              "nome": "Uniodonto de Santa Catarina",
+              "rotulo": "Plano odontológico · Clube de Vantagens",
+              "destaque": true,
+              "resumo": "Plano Uniodonto SC Pessoa Jurídica: R$ 22,00 de mensalidade para corretoras associadas. Para contratar, fale direto com a Uniodonto e solicite a declaração de associado ao Sincor-SC.",
+              "destaques": ["Atendimento nacional em procedimentos de urgência e emergência", "Mais de 22 mil cirurgiões-dentistas de todas as especialidades odontológicas", "3,7 milhões de beneficiários em todo o país", "Presente em mais de 1.250 municípios"],
+              "detalhes": [
+                { "p": "A Uniodonto de SC é uma cooperativa odontológica sem fins lucrativos, organizada por cirurgiões-dentistas que se associam segundo os princípios do cooperativismo, com a finalidade de prestar assistência odontológica a um custo acessível e ao alcance da população, dentro da realidade brasileira." },
+                { "p": "A Uniodonto de SC é uma operadora de planos odontológicos registrada na ANS sob o número 34220-3. A sua sede é em Blumenau/SC, com escritórios de representação em Chapecó, Florianópolis, Itajaí, Joinville e Rio do Sul. Junto com as outras Uniodontos e federações do país, forma o Sistema Nacional Uniodonto." },
+                { "p": "Em 3 de abril de 1980, foi fundada em Blumenau a hoje Uniodonto de Santa Catarina Cooperativa de Trabalho Odontológico, a primeira do gênero em Santa Catarina, com 20 fundadores; atualmente, o número de cooperados ultrapassa 1.400. Desde novembro de 1997, ela responde especificamente pelas relações com os cirurgiões-dentistas e, por meio deles, como prestadora, pelo atendimento odontológico. Em 14 de novembro de 1997, foi fundada, também com sede em Blumenau, a Uniodonto de SC Cooperativa Administradora de Contratos, que responde pela parte comercial: vendas, celebração e administração de contratos, relações com as contratantes e com as demais Uniodontos do Brasil." }
+              ],
+              "contatos": [{ "tipo": "whats", "valor": "(47) 99245-8717" }, { "tipo": "site", "valor": "https://www.uniodontosc.coop.br", "rotulo": "uniodontosc.coop.br" }]
+            },
+            {
+              "id": "aurix",
+              "nome": "Aurix Central Auditiva",
+              "rotulo": "Saúde auditiva",
+              "resumo": "Desconto exclusivo de 15% na aquisição de aparelhos auditivos, avaliação audiológica gratuita e teste dos aparelhos por 3 a 5 dias sem custo.",
+              "destaques": ["15% de desconto em aparelhos auditivos", "Avaliação audiológica gratuita", "15% nas terapias de fala, linguagem, aprendizagem, disfluência e reabilitações"],
+              "detalhes": [{ "titulo": "Condições", "lista": ["Teste com aparelhos auditivos de 3 a 5 dias, gratuito", "Audiometria para avaliação: caso não compre os aparelhos, o custo é de R$ 90,00", "Parcelamento em 12x nos cartões de crédito ou em 12x no boleto bancário, com entrada mínima de 30%", "Financiamento pelo Acessibilidade do Banco do Brasil em até 60x, com juros de 0,40% ao mês", "Crédito consignado para aposentados e pensionistas pelo Banco BMG em até 72x"] }],
+              "contatos": [{ "tipo": "tel", "valor": "(47) 3422-3161" }, { "tipo": "tel", "valor": "(47) 98832-6192" }]
+            },
+            {
+              "id": "doutor-blu",
+              "nome": "Doutor Blu",
+              "rotulo": "Saúde",
+              "contatos": [{ "tipo": "tel", "valor": "(47) 3039-0444" }, { "tipo": "whats", "valor": "(47) 99174-0444" }, { "tipo": "email", "valor": "contato@doutorblu.com.br" }, { "tipo": "site", "valor": "https://doutorblu.com.br/", "rotulo": "doutorblu.com.br" }]
+            },
+            {
+              "id": "clinica-oliveira",
+              "nome": "Clínica de Psicologia Analítica – Oliveira",
+              "rotulo": "Saúde mental",
+              "resumo": "Psicoterapia individual com 50% de desconto sobre o valor “limite médio” estipulado pelo Conselho Federal de Psicologia (CFP): sessão de R$ 150,00 pelo convênio.",
+              "destaques": ["Sessões semanais com duração média de 50 minutos", "Orientação da psicologia junguiana"],
+              "detalhes": [
+                { "p": "A Clínica de Psicologia Analítica – Oliveira estabelece parcerias com organizações para difundir a psicoterapia e ampliar o acesso à rede de tratamento de saúde mental. A equipe tem como orientação a escola filosófica da psicologia junguiana, que busca compreender, por meio do simbolismo e da ampliação de consciência, da interpretação dos sonhos e da imaginação ativa, os processos de cura e de desenvolvimento pessoal." },
+                { "p": "A psicoterapia não se restringe a situações extremas ou casos de urgência: é também ferramenta de autoconhecimento e desenvolvimento pessoal, auxilia no bom funcionamento dos grupos e promove reflexões acerca de si, da cultura e da profissão." },
+                { "titulo": "Tabela de preços", "tabela": { "cab": ["Modalidade", "Tabela CFP (valor integral)*", "Desconto", "Sessão pelo convênio"], "linhas": [["Psicoterapia individual", "R$ 309,44", "50%", "R$ 150,00"]] }, "nota": "*Reajuste anual pelo próprio conselho." },
+                { "titulo": "Profissionais", "lista": ["Ricardo B. Oliveira, psicólogo, CRP 12/15173", "Luiza Mousinho Macário, CRP 12/21113"] },
+                { "p": "A clínica fica no bairro São João do Rio Vermelho, próximo à saída para Vargem Grande, com fácil acesso a ponto de ônibus." }
+              ],
+              "contatos": [{ "tipo": "whats", "valor": "(48) 99174-0304" }]
+            },
+            {
+              "id": "otica-luiza",
+              "nome": "Ótica Luiza",
+              "rotulo": "Ótica",
+              "resumo": "Para associados, cônjuges e dependentes: 15% de desconto na compra de óculos, lentes e armações à vista, 7% em até 6x, ou parcelamento em até 10x sem juros.",
+              "contatos": [{ "tipo": "texto", "valor": "Rua Abdon Batista, 76, Centro, Joinville/SC" }, { "tipo": "tel", "valor": "(47) 3028-8822" }, { "tipo": "tel", "valor": "(47) 99141-1098" }]
+            }
+          ]
+        },
+        {
+          "id": "vida-e-previdencia",
+          "titulo": "Seguro de vida e previdência",
+          "parceiros": [
+            {
+              "id": "oxxy",
+              "nome": "Seguro de Vida e Acidentes Pessoais: Oxxy Seguradora",
+              "rotulo": "Incluso na associação",
+              "destaque": true,
+              "resumo": "O associado tem direito ao seguro de vida e acidentes pessoais com assistência funeral a partir do momento em que se associa (ou, para quem já é sócio, com a anuidade quitada). As faturas mensais são pagas pelo Sincor-SC. Garantido pela Oxxy Seguradora desde agosto de 2023.",
+              "destaques": ["Morte por qualquer causa: R$ 15.000,00", "Invalidez permanente por acidente: até R$ 15.000,00", "Invalidez funcional permanente por doença: antecipação da cobertura básica de R$ 15.000,00", "Assistência funeral: R$ 3.000,00"],
+              "detalhes": [{ "p": "Valores em vigor na apólice vigente desde 01/11/2014. Limite de idade de 60 anos para a inclusão de novos associados." }],
+              "contatos": [{ "tipo": "tel", "valor": "(47) 3326-8894" }, { "tipo": "email", "valor": "administrativo@sincor-sc.com.br" }]
+            },
+            {
+              "id": "mag-vida-corretor",
+              "nome": "Seguro Vida Corretor: MAG Seguros",
+              "rotulo": "Fenacor e Sincor-SC",
+              "resumo": "Produto desenvolvido pela MAG Seguros para os corretores, com coberturas principais e acessórias a custos acessíveis, em casos de invalidez ou morte, ou mesmo em vida, por sobrevivência. Coberturas por morte ou invalidez com limite de R$ 1,7 milhão.",
+              "destaques": ["Para corretores pessoas físicas associados, e também para colaboradores e familiares", "Pagamento em boleto, cartão de crédito ou débito em conta"],
+              "detalhes": [{ "p": "A navegação na plataforma de cotação é simples, mas, se houver qualquer dúvida, toda a equipe da MAG está pronta para atender o corretor. O produto foi feito com uma quantidade de coberturas que dificilmente o corretor encontra em uma única seguradora." }],
+              "cta": { "href": "https://lojaparceria.mongeralaegon.com.br/sincorsc", "texto": "Fazer cotação/simulação", "externo": true }
+            },
+            {
+              "id": "sincorprev",
+              "nome": "SincorPrev SC: previdência privada Mapfre",
+              "rotulo": "Previdência privada",
+              "resumo": "Plano de previdência privada da Mapfre, desenhado com a chancela do Sincor-SC exclusivamente para os corretores de seguros de Santa Catarina, seus cônjuges e filhos.",
+              "destaques": ["Sem taxa de carregamento sobre as contribuições mensais", "Tábua atuarial AT2000 +3%", "8 fundos de investimento para cada perfil de investidor"],
+              "detalhes": [
+                { "p": "Lançado no 5º Encontro Catarinense da Mulher Profissional de Seguros, o SincorPrev SC reúne o que há de mais moderno e flexível, pensando em todas as etapas: dos rendimentos mensais até a forma de receber o que foi acumulado." },
+                { "titulo": "Principais diferenciais", "lista": ["Feito para os corretores, cônjuges e filhos.", "Não há taxa de carregamento sobre as contribuições mensais. A taxa pode ser cobrada apenas na saída e pode chegar a zero, dependendo do tempo de permanência.", "A tábua atuarial AT2000 +3% é a melhor tábua do mercado para novas adesões: um ganho maior ao transformar os recursos acumulados em renda mensal no futuro.", "O fundo Mapfre Prevision Renda Fixa tem taxa de administração financeira de 0,8% a partir de R$ 500,00 de contribuição.", "8 fundos de investimento que se adequam ao seu perfil de investidor.", "Liberdade para fazer aportes e portabilidades de outras entidades.", "Pelo Mapfre On Line, você acessa o seu plano 24 horas por dia, 7 dias por semana."] },
+                { "p": "Para obter uma proposta do SincorPrev, converse com um comercial Mapfre da sua região." }
+              ],
+              "cta": { "href": "documentos/prev-f-088-sincorproposta-vgbl-madrid-i-com-protecao-familiar-032015.pdf", "texto": "Baixar a proposta de adesão (PDF)" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oeste",
+      "titulo": "Convênios regionais: Oeste",
+      "descricao": "Firmados pela Diretoria Regional Oeste para associados, dependentes e colaboradores da região.",
+      "categorias": [
+        {
+          "id": "oeste-servicos",
+          "titulo": "Oficinas, saúde e bem-estar",
+          "parceiros": [
+            {
+              "id": "mecanica-pointer",
+              "nome": "Mecânica Pointer",
+              "rotulo": "Oficina · Chapecó",
+              "resumo": "Descontos e benefícios para os corretores sócios do Sincor-SC, seus dependentes e funcionários.",
+              "destaques": ["5% de desconto nos serviços da mecânica", "Calibragem e reparo de pneus gratuitos", "Geometria e balanceamento gratuitos na troca de pneus", "Parcelamento em até 6x sem juros no cartão de crédito", "Checklist gratuito (inspeção veicular)", "Serviço de busca, leva e traz"],
+              "contatos": [{ "tipo": "texto", "valor": "Rua 14 de Agosto, 461-D, Santa Maria, Chapecó/SC, 89812-310 · Nadir A. Fernandes" }, { "tipo": "tel", "valor": "(49) 3323-2184" }, { "tipo": "email", "valor": "financeiro@mecanicapointer.com.br" }, { "tipo": "texto", "valor": "Dúvidas: Diretor Regional Leodir Perondi, (49) 3323-2604", "icone": "tel" }]
+            },
+            {
+              "id": "academia-mega",
+              "nome": "Academia de Natação Mega",
+              "rotulo": "Natação · Chapecó",
+              "resumo": "Descontos especiais para os corretores sócios nas modalidades natação adulto, natação infantil e hidroginástica.",
+              "detalhes": [{ "titulo": "Valores mensais para sócios do Sincor (R$)", "tabela": { "cab": ["Modalidade", "1x/semana", "2x/semana", "3x/semana", "4x/semana", "5x/semana"], "linhas": [["Natação adulto", "155,00", "188,00", "212,00", "237,00", "260,00"], ["Natação infantil", "143,00", "177,00", "196,00", "216,00", "238,00"], ["Hidroginástica", "143,00", "177,00", "196,00", "226,00", "246,00"]] } }],
+              "contatos": [{ "tipo": "texto", "valor": "Rua Mato Grosso, 883-D, Jardim Itália, Chapecó/SC" }, { "tipo": "tel", "valor": "(49) 3322-0470" }, { "tipo": "texto", "valor": "Dúvidas: Diretor Regional Leodir Perondi, (49) 3323-2604", "icone": "tel" }]
+            },
+            {
+              "id": "stampa",
+              "nome": "Centro de Embelezamento Stampa",
+              "rotulo": "Beleza · Chapecó",
+              "resumo": "Descontos especiais para os corretores associados, seus dependentes e colaboradores na região Oeste.",
+              "destaques": ["Podologia (especializada em pés de diabéticos): 15% de desconto", "Salão de beleza: 10% de desconto", "Estética (peeling de cristal, peeling de diamante, limpeza de pele, bronzeamento a jato): 10% de desconto"],
+              "contatos": [{ "tipo": "texto", "valor": "Rua Polônia, 37-D, Presidente Médici, Chapecó/SC" }, { "tipo": "texto", "valor": "Podologia: (49) 9964-1914", "icone": "tel" }, { "tipo": "tel", "valor": "(49) 3322-4328", "rotulo": "Estética: (49) 3322-4328" }, { "tipo": "texto", "valor": "Estética: (49) 9941-8110", "icone": "tel" }]
+            },
+            {
+              "id": "top-wellness",
+              "nome": "Top Wellness Center",
+              "rotulo": "Academia · Chapecó",
+              "resumo": "Valores especiais de musculação para os corretores associados, seus dependentes e colaboradores na região Oeste.",
+              "detalhes": [
+                { "titulo": "Valores normais (R$)", "tabela": { "cab": ["Frequência", "Fidelidade", "Convênio", "Usuário"], "linhas": [["2x/semana", "75,00", "85,00", "100,00"], ["3x/semana", "90,00", "100,00", "120,00"], ["5x/semana", "120,00", "150,00", "160,00"]] } },
+                { "titulo": "Valores do convênio com os sócios do Sincor-SC, musculação (R$)", "tabela": { "cab": ["Frequência", "Fidelidade", "Convênio"], "linhas": [["2x/semana", "70,00", "80,00"], ["3x/semana", "85,00", "90,00"], ["5x/semana", "110,00", "130,00"]] }, "nota": "Observação do original: este convênio tem validade de 3 meses." }
+              ],
+              "contatos": [{ "tipo": "texto", "valor": "Rua Uruguai, 1240-E, próximo ao posto Delta, saída para Seara, Santa Maria, Chapecó/SC · Professor Celso" }, { "tipo": "texto", "valor": "(49) 8886-8324", "icone": "tel" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vale-do-itajai",
+      "titulo": "Convênios regionais: Vale do Itajaí",
+      "descricao": "Para os associados do Vale do Itajaí e da região de Blumenau.",
+      "categorias": [
+        {
+          "id": "vale-servicos",
+          "titulo": "Cursos e oficinas",
+          "parceiros": [
+            {
+              "id": "proway",
+              "nome": "ProWay",
+              "rotulo": "Cursos de informática",
+              "resumo": "Treinamentos ProWay em condições diferenciadas para os corretores associados no Vale do Itajaí: desconto de até 17% à vista ou 8% parcelado.",
+              "destaques": ["Até 17% de desconto à vista ou 8% parcelado", "Mais de 200 cursos ativos em tecnologia da informação e comunicação", "Uma vaga cortesia para o Sincor-SC e um vale-curso a cada 20 alunos indicados"],
+              "detalhes": [
+                { "p": "Uma vaga cortesia para o Sincor-SC no curso Pacote Office Fundamentos, Informática para Melhor Idade ou Excel Avançado Módulo 1, à escolha, ou o uso do crédito equivalente em qualquer outro curso ProWay. Para cada 20 alunos indicados pelo Sincor-SC, a entidade recebe um vale-curso de um desses cursos (ou o crédito equivalente), que pode usar internamente ou sortear entre os associados." },
+                { "p": "A ProWay é referência em Santa Catarina em treinamento profissional em Tecnologia da Informação e Comunicação. A sede, no shopping, oferece treinamentos em 9 salas, em 3 turnos, de segunda a sexta-feira, além de sábado e domingo. Atende desde leigos e usuários iniciantes até profissionais, em desenvolvimento de sistemas, infraestrutura de TI, design e desenvolvimento web e mobile, Microsoft, banco de dados, governança em TIC, área gráfica e publicidade, engenharia e arquitetura." },
+                { "p": "A ProWay é Microsoft Partner Silver Learning, Autodesk Authorized Training Center, Prometric Test Center, Pearson VUE Authorized Test Center e Certiport Test Center." }
+              ],
+              "contatos": [{ "tipo": "site", "valor": "https://www.proway.com.br/", "rotulo": "proway.com.br" }]
+            },
+            {
+              "id": "autohaus",
+              "nome": "Autohaus General e Autohaus Prime",
+              "rotulo": "Autocenter · Blumenau",
+              "resumo": "Vantagens e descontos para os corretores de seguros, funcionários do Sincor-SC e seus dependentes (cônjuges e filhos), mediante apresentação do crachá ou de outra identificação nas lojas.",
+              "destaques": ["10% de desconto em serviços (exceto lavação)", "5% de desconto em peças", "Checklist gratuito de freios, suspensão e direção", "4 pneus em até 6x; troca de óleo e escapamento com entrada + 30/60 dias", "Mensalista: a cada 4 lavações no mês, a quarta é grátis"],
+              "detalhes": [
+                { "p": "Serviço leva e traz, atendimento com hora marcada e orçamento e forma de pagamento antecipados por telefone. Aceita cheque (mediante cadastro), cartões Visa, Mastercard, Hipercard e Elo e, para associados Viacredi, financiamento em até 36 vezes direto pela loja." },
+                { "titulo": "Serviços", "lista": ["Busca e leva / leva e traz (automóvel climatizado)", "Pneus novos, reparo de furos e rodízio", "Rodas de liga leve (novas, usadas e reformadas), reforma e pintura", "Freios: pastilhas, discos, cubos, lonas e óleo", "Mecânica em geral, embreagem e caixa de câmbio", "Suspensão: amortecedores, molas, buchas, pivôs e demais itens", "Alinhamento, geometria, cambagem e balanceamento", "Troca de óleo e filtros (motor, ar-condicionado, combustível, câmbio, direção hidráulica)", "Elétrica: lâmpadas, faróis, bateria e alternador", "Escapamentos, engates de reboque, tapetes, calotas e acessórios", "Higienização do ar-condicionado e limpeza de bicos e radiador", "Lavação com água quente (automóveis, motos, camionetes e caminhões)"] }
+              ],
+              "contatos": [{ "tipo": "texto", "valor": "Autohaus General: Rua General Osório, 3.102, Água Verde, Blumenau/SC (Douglas/Felipe)" }, { "tipo": "tel", "valor": "(47) 3325-3325" }, { "tipo": "texto", "valor": "Autohaus Prime: Rua Bahia, 7.160, Salto Weissbach, Blumenau/SC (Jean/Felipe)" }, { "tipo": "tel", "valor": "(47) 3328-4959" }]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

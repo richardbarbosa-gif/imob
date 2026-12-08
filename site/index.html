@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sincor SC | Sindicato dos Corretores de Seguros de Santa Catarina — 65 Anos</title>
-  <meta name="description" content="Portal Oficial do Sincor SC — Sindicato dos Corretores de Seguros e de Resseguros no Estado de Santa Catarina. Benefícios PF e PJ, Certificado Digital, Eventos, TV Sincor SC e Área do Associado." />
+  <meta name="description" content="Portal Oficial do Sincor SC — Sindicato dos Corretores de Seguros e de Resseguros no Estado de Santa Catarina. Benefícios PF e PJ, Multicálculo, Eventos, TV Sincor SC e Área do Associado." />
   <!-- PRÉVIA: não indexar. Trocar por "index, follow" só na publicação oficial no domínio do Sincor SC. -->
   <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://sincor-sc.com.br/" />
@@ -39,7 +39,7 @@
 
   <link rel="stylesheet" href="assets/css/site.css?v=9c5f6605a7" />
   <!-- Tailwind compilado (tools: npm run css). Fica por último, na mesma posição em que o CDN injetava o CSS -->
-  <link rel="stylesheet" href="assets/css/tailwind.css?v=836320f21d" />
+  <link rel="stylesheet" href="assets/css/tailwind.css?v=83f7179823" />
 </head>
 
 <body class="bg-[#F8FAFC] text-slate-800 antialiased selection:bg-sincor-gold selection:text-white">
@@ -228,7 +228,7 @@
             <div class="nav-panel" id="panel-associe">
               <ul>
                 <li><a href="seja-associado.html"><strong>Seja Corretor Associado</strong><small>Benefícios para pessoa física e jurídica</small></a></li>
-                <li><a href="#sobre-nos"><strong>Contribuição</strong><small>Guias e orientações de pagamento</small></a></li>
+                <li><a href="https://sc.sindicloud.com.br/Checkout/default.aspx?ReturnUrl=%2fcheckout%2f" target="_blank" rel="noopener noreferrer"><strong>Contribuição</strong><small>Guias e orientações de pagamento</small><span class="sr-only"> (abre o portal de pagamento em nova aba)</span></a></li>
               </ul>
             </div>
           </li>
@@ -236,9 +236,9 @@
             <button class="nav-link" type="button" aria-expanded="false" aria-controls="panel-beneficios">Benefícios<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
             <div class="nav-panel" id="panel-beneficios">
               <ul>
-                <li><a href="#beneficios"><strong>Todos os Benefícios</strong><small>Padrão, saúde, seguros e convênios</small></a></li>
-                <li><a href="#beneficios"><strong>Certificado Digital</strong><small>Descontos exclusivos para associados</small></a></li>
-                <li><a href="#beneficios"><strong>Seguro de Vida</strong><small>Proteção para o corretor e a família</small></a></li>
+                <li><a href="beneficios.html"><strong>Todos os Benefícios</strong><small>Padrão, saúde, seguros e convênios</small></a></li>
+                <li><a href="multicalculo.html"><strong>Multicálculo Sincor SC</strong><small>A tecnologia a favor do associado</small></a></li>
+                <li><a href="beneficios.html#oxxy"><strong>Seguro de Vida</strong><small>Proteção para o corretor e a família</small></a></li>
                 <li><a href="#seguradoras"><strong>Seguradoras Parceiras</strong><small>Empresas parceiras do Sincor SC</small></a></li>
                 <li><a href="cartao-do-empresario.html"><strong>Cartão do Empresário</strong><small>Sesc e Senac para sócios e dependentes</small></a></li>
                 <li><a href="selo-corretor-associado.html"><strong>Selo Corretor Associado</strong><small>Para o site e as redes da corretora</small></a></li>
@@ -288,15 +288,15 @@
           <summary>Associe-se<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
           <ul>
             <li><a href="seja-associado.html">Seja Corretor Associado</a></li>
-            <li><a href="#sobre-nos">Contribuição</a></li>
+            <li><a href="https://sc.sindicloud.com.br/Checkout/default.aspx?ReturnUrl=%2fcheckout%2f" target="_blank" rel="noopener noreferrer">Contribuição<span class="sr-only"> (abre o portal de pagamento em nova aba)</span></a></li>
           </ul>
         </details>
         <details>
           <summary>Benefícios<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
           <ul>
-            <li><a href="#beneficios">Todos os Benefícios</a></li>
-            <li><a href="#beneficios">Certificado Digital</a></li>
-            <li><a href="#beneficios">Seguro de Vida</a></li>
+            <li><a href="beneficios.html">Todos os Benefícios</a></li>
+            <li><a href="multicalculo.html">Multicálculo Sincor SC</a></li>
+            <li><a href="beneficios.html#oxxy">Seguro de Vida</a></li>
             <li><a href="#seguradoras">Seguradoras Parceiras</a></li>
             <li><a href="cartao-do-empresario.html">Cartão do Empresário</a></li>
             <li><a href="selo-corretor-associado.html">Selo Corretor Associado</a></li>
@@ -381,7 +381,7 @@
         <div class="banners__viewport">
           <ul class="banners__track" data-banners-track aria-live="off">
 
-            <li class="banner" aria-roledescription="slide" aria-label="1 de 5: Cartão do Empresário">
+            <li class="banner" aria-roledescription="slide" aria-label="1 de 8: Cartão do Empresário">
               <a class="banner__link" href="cartao-do-empresario.html">
                 <span class="banner__frame banner__frame--fit">
                   <img class="banner__backdrop" src="imagens/cartao_empresario-fundo.webp" alt="" aria-hidden="true" width="400" height="125" decoding="async">
@@ -397,7 +397,7 @@
               </a>
             </li>
 
-            <li class="banner" aria-roledescription="slide" aria-label="2 de 5: Selo Corretora Associada">
+            <li class="banner" aria-roledescription="slide" aria-label="2 de 8: Selo Corretora Associada">
               <a class="banner__link" href="selo-corretor-associado.html">
                 <span class="banner__frame">
                   <img class="banner__img" src="imagens/corretor_associado-1280.webp" srcset="imagens/corretor_associado-800.webp 800w, imagens/corretor_associado-1280.webp 1280w, imagens/corretor_associado-2000.webp 2000w" sizes="(min-width: 1280px) 1216px, calc(100vw - 2rem)" width="2000" height="625" alt="" loading="lazy" decoding="async">
@@ -412,7 +412,22 @@
               </a>
             </li>
 
-            <li class="banner" aria-roledescription="slide" aria-label="3 de 5: Melhores do Ano 2026">
+            <li class="banner" aria-roledescription="slide" aria-label="3 de 8: Multicálculo Sincor SC">
+              <a class="banner__link" href="multicalculo.html">
+                <span class="banner__frame banner__frame--fit">
+                  <img class="banner__backdrop" src="imagens/multicalculo-fundo.webp" alt="" aria-hidden="true" width="400" height="125" loading="lazy" decoding="async">
+                  <img class="banner__img" src="imagens/multicalculo-1080.webp" srcset="imagens/multicalculo-640.webp 640w, imagens/multicalculo-1080.webp 1080w" sizes="(min-width: 1280px) 1216px, calc(100vw - 2rem)" width="1080" height="400" alt="" loading="lazy" decoding="async">
+                </span>
+                <span class="banner__caption">
+                  <span class="banner__text">
+                    <span class="banner__kicker">Sincor SC Multicálculo · A tecnologia a favor do associado</span>
+                    <span class="banner__title">Chegou a ferramenta que vai facilitar seu dia a dia</span>
+                  </span>
+                  <span class="banner__cta">Conhecer o Multicálculo</span>
+                </span>
+              </a>
+            </li>
+            <li class="banner" aria-roledescription="slide" aria-label="4 de 8: Melhores do Ano 2026">
               <a class="banner__link" href="https://drive.google.com/drive/folders/15aCt4lY2GGlaVeI2AERuzwTW_9TTDcVr" target="_blank" rel="noopener noreferrer">
                 <span class="banner__frame">
                   <img class="banner__img" src="imagens/melhores_do_ano-1280.webp" srcset="imagens/melhores_do_ano-800.webp 800w, imagens/melhores_do_ano-1280.webp 1280w, imagens/melhores_do_ano-2000.webp 2000w" sizes="(min-width: 1280px) 1216px, calc(100vw - 2rem)" width="2000" height="625" alt="" loading="lazy" decoding="async">
@@ -427,7 +442,21 @@
               </a>
             </li>
 
-            <li class="banner" aria-roledescription="slide" aria-label="4 de 5: Revistas do Sincor SC">
+            <li class="banner" aria-roledescription="slide" aria-label="5 de 8: Plano Uniodonto SC para corretoras associadas">
+              <a class="banner__link" href="beneficios.html#uniodonto">
+                <span class="banner__frame">
+                  <img class="banner__img" src="imagens/uniodonto-1280.webp" srcset="imagens/uniodonto-800.webp 800w, imagens/uniodonto-1280.webp 1280w, imagens/uniodonto-1920.webp 1920w" sizes="(min-width: 1280px) 1216px, calc(100vw - 2rem)" width="1920" height="600" alt="" loading="lazy" decoding="async">
+                </span>
+                <span class="banner__caption">
+                  <span class="banner__text">
+                    <span class="banner__kicker">Uniodonto Catarinense · Clube de Vantagens</span>
+                    <span class="banner__title">Plano Uniodonto SC Pessoa Jurídica: R$&nbsp;22,00 por mês para corretoras associadas</span>
+                  </span>
+                  <span class="banner__cta">Conhecer o plano<span class="sr-only"> odontológico da Uniodonto para corretoras associadas</span></span>
+                </span>
+              </a>
+            </li>
+            <li class="banner" aria-roledescription="slide" aria-label="6 de 8: Revistas do Sincor SC">
               <a class="banner__link" href="revistas.html">
                 <span class="banner__frame">
                   <img class="banner__img" src="imagens/revistas_digitais-1280.webp" srcset="imagens/revistas_digitais-800.webp 800w, imagens/revistas_digitais-1280.webp 1280w, imagens/revistas_digitais-2000.webp 2000w" sizes="(min-width: 1280px) 1216px, calc(100vw - 2rem)" width="2000" height="625" alt="" loading="lazy" decoding="async">
@@ -442,7 +471,21 @@
               </a>
             </li>
 
-            <li class="banner" aria-roledescription="slide" aria-label="5 de 5: Consulta de corretores na SUSEP">
+            <li class="banner" aria-roledescription="slide" aria-label="7 de 8: Descontos da ENS para associados">
+              <a class="banner__link" href="beneficios.html#ens">
+                <span class="banner__frame">
+                  <img class="banner__img" src="imagens/ens-1280.webp" srcset="imagens/ens-800.webp 800w, imagens/ens-1280.webp 1280w, imagens/ens-1903.webp 1903w" sizes="(min-width: 1280px) 1216px, calc(100vw - 2rem)" width="1903" height="600" alt="" loading="lazy" decoding="async">
+                </span>
+                <span class="banner__caption">
+                  <span class="banner__text">
+                    <span class="banner__kicker">ENS · A sua Escola de Negócios e Seguros</span>
+                    <span class="banner__title">Associado Sincor, a ENS tem descontos especiais para você</span>
+                  </span>
+                  <span class="banner__cta">Ver os descontos<span class="sr-only"> da ENS para associados</span></span>
+                </span>
+              </a>
+            </li>
+            <li class="banner" aria-roledescription="slide" aria-label="8 de 8: Consulta de corretores na SUSEP">
               <a class="banner__link" href="https://www2.susep.gov.br/safe/Corretores/pesquisa" target="_blank" rel="noopener noreferrer">
                 <span class="banner__frame susep-banner">
                   <span class="susep-banner__luz" aria-hidden="true"></span>
@@ -474,11 +517,14 @@
 
         <div class="banners__controls">
           <div class="banners__steps">
-            <button type="button" data-banners-dot aria-current="true"><span class="sr-only">Mostrar banner </span><span class="banners__step-label">01<span class="banners__step-name"> Cartão do Empresário</span></span><span class="banners__bar" aria-hidden="true"></span></button>
-            <button type="button" data-banners-dot aria-current="false"><span class="sr-only">Mostrar banner </span><span class="banners__step-label">02<span class="banners__step-name"> Selo Corretora Associada</span></span><span class="banners__bar" aria-hidden="true"></span></button>
-            <button type="button" data-banners-dot aria-current="false"><span class="sr-only">Mostrar banner </span><span class="banners__step-label">03<span class="banners__step-name"> Melhores do Ano 2026</span></span><span class="banners__bar" aria-hidden="true"></span></button>
-            <button type="button" data-banners-dot aria-current="false"><span class="sr-only">Mostrar banner </span><span class="banners__step-label">04<span class="banners__step-name"> Revistas</span></span><span class="banners__bar" aria-hidden="true"></span></button>
-            <button type="button" data-banners-dot aria-current="false"><span class="sr-only">Mostrar banner </span><span class="banners__step-label">05<span class="banners__step-name"> Consulta SUSEP</span></span><span class="banners__bar" aria-hidden="true"></span></button>
+            <button type="button" data-banners-dot aria-current="true"><span class="sr-only">Mostrar banner </span><span class="banners__step-label">01<span class="banners__step-name"> Cartão Sesc/Senac</span></span><span class="banners__bar" aria-hidden="true"></span></button>
+            <button type="button" data-banners-dot aria-current="false"><span class="sr-only">Mostrar banner </span><span class="banners__step-label">02<span class="banners__step-name"> Selo 2026</span></span><span class="banners__bar" aria-hidden="true"></span></button>
+            <button type="button" data-banners-dot aria-current="false"><span class="sr-only">Mostrar banner </span><span class="banners__step-label">03<span class="banners__step-name"> Multicálculo</span></span><span class="banners__bar" aria-hidden="true"></span></button>
+            <button type="button" data-banners-dot aria-current="false"><span class="sr-only">Mostrar banner </span><span class="banners__step-label">04<span class="banners__step-name"> Melhores do Ano</span></span><span class="banners__bar" aria-hidden="true"></span></button>
+            <button type="button" data-banners-dot aria-current="false"><span class="sr-only">Mostrar banner </span><span class="banners__step-label">05<span class="banners__step-name"> Uniodonto</span></span><span class="banners__bar" aria-hidden="true"></span></button>
+            <button type="button" data-banners-dot aria-current="false"><span class="sr-only">Mostrar banner </span><span class="banners__step-label">06<span class="banners__step-name"> Revistas</span></span><span class="banners__bar" aria-hidden="true"></span></button>
+            <button type="button" data-banners-dot aria-current="false"><span class="sr-only">Mostrar banner </span><span class="banners__step-label">07<span class="banners__step-name"> ENS</span></span><span class="banners__bar" aria-hidden="true"></span></button>
+            <button type="button" data-banners-dot aria-current="false"><span class="sr-only">Mostrar banner </span><span class="banners__step-label">08<span class="banners__step-name"> SUSEP</span></span><span class="banners__bar" aria-hidden="true"></span></button>
           </div>
           <button class="banners__pause" type="button" data-banners-pause aria-pressed="false" aria-label="Pausar a troca automática dos banners">
             <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
@@ -653,9 +699,9 @@
                 <span class="block text-xs font-extrabold text-sincor-900">Circulares & CCT</span>
                 <span class="block text-[10px] text-slate-500">Arquivos Exclusivos</span>
               </a>
-              <a href="#beneficios" class="p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50/80 border border-slate-200/80 text-left transition">
-                <span class="block text-xs font-extrabold text-sincor-900">Certificado ICP</span>
-                <span class="block text-[10px] text-slate-500">Desconto Associado</span>
+              <a href="multicalculo.html" class="p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50/80 border border-slate-200/80 text-left transition">
+                <span class="block text-xs font-extrabold text-sincor-900">Multicálculo</span>
+                <span class="block text-[10px] text-slate-500">Ferramenta do associado</span>
               </a>
             </div>
             <a class="susep-atalho" href="https://www2.susep.gov.br/safe/Corretores/pesquisa" target="_blank" rel="noopener noreferrer">
@@ -675,7 +721,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 5. FAIXA DE IMPACTO NUMÉRICO (MODELO SINCOR SP)                       -->
+  <!-- 5. FAIXA "SEJA UM ASSOCIADO" (só dados reais: 65 anos e 9 regionais)  -->
   <!-- ===================================================================== -->
   <section class="py-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="bg-sincor-cream rounded-2xl border border-amber-200/70 px-6 sm:px-10 py-6 sincor-watermark shadow-sm">
@@ -686,28 +732,20 @@
             Seja um associado
           </a>
           <p class="text-sm sm:text-base font-extrabold text-sincor-900 leading-snug pt-1">
-            Não deixe para depois, faça parte do Sincor-SC e fortaleça sua corretora!
+            Não deixe para depois, faça parte do <span class="whitespace-nowrap">Sincor-SC</span> e fortaleça sua corretora!
           </p>
         </div>
 
-        <div class="lg:col-span-3 border-l-0 lg:border-l border-amber-300/60 lg:pl-6">
-          <span class="text-[11px] font-semibold text-slate-500 block">Economia anual em convênios e serviços</span>
-          <p class="text-2xl sm:text-3xl font-black text-sincor-900 tracking-tight mt-0.5">+ R$ 4,8 Mil</p>
-          <span class="text-[11px] text-slate-600 block">Em benefícios para Corretor PF</span>
+        <div class="lg:col-span-4 border-l-0 lg:border-l border-amber-300/60 lg:pl-6">
+          <span class="text-[11px] font-semibold text-slate-500 block">Ao lado do corretor catarinense desde 1961</span>
+          <p class="text-2xl sm:text-3xl font-black text-sincor-900 tracking-tight mt-0.5 tabular-nums">65 anos</p>
+          <span class="text-[11px] text-slate-600 block">De representação da categoria, de 1961 a 2026</span>
         </div>
 
-        <div class="lg:col-span-3 border-l-0 lg:border-l border-amber-300/60 lg:pl-6">
-          <span class="text-[11px] font-semibold text-slate-500 block">Retorno estimado para Corretoras</span>
-          <p class="text-2xl sm:text-3xl font-black text-sincor-900 tracking-tight mt-0.5">+ R$ 9,5 Mil</p>
-          <span class="text-[11px] text-slate-600 block">Em vantagens para Associado PJ</span>
-        </div>
-
-        <div class="lg:col-span-2 flex justify-center lg:justify-end">
-          <img
-            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80"
-            alt="Corretora Associada Sincor SC"
-            class="w-20 h-20 rounded-2xl object-cover border-2 border-sincor-gold shadow-md"
-          />
+        <div class="lg:col-span-4 border-l-0 lg:border-l border-amber-300/60 lg:pl-6">
+          <span class="text-[11px] font-semibold text-slate-500 block">Presença em todo o Estado</span>
+          <p class="text-2xl sm:text-3xl font-black text-sincor-900 tracking-tight mt-0.5 tabular-nums">9 regionais</p>
+          <span class="text-[11px] text-slate-600 block">Da Grande Florianópolis ao Extremo Oeste</span>
         </div>
 
       </div>
@@ -774,9 +812,9 @@
         <div class="p-5 text-center">
           <h3 class="text-base font-extrabold text-sincor-900">Contribuição Associativa</h3>
           <p class="text-xs text-slate-500 mt-1 mb-4">Emissão de guias, anuidade e regularização cadastral online.</p>
-          <button onclick="openAuthModal('login')" class="inline-block px-5 py-2 rounded-lg text-xs font-bold text-white bg-sincor-900 hover:bg-sincor-800 transition">
-            Ver mais
-          </button>
+          <a href="https://sc.sindicloud.com.br/Checkout/default.aspx?ReturnUrl=%2fcheckout%2f" target="_blank" rel="noopener noreferrer" class="inline-block px-5 py-2 rounded-lg text-xs font-bold text-white bg-sincor-900 hover:bg-sincor-800 transition">
+            Ver mais<span class="sr-only"> sobre a contribuição associativa (abre o portal de pagamento em nova aba)</span>
+          </a>
         </div>
       </div>
 
@@ -865,19 +903,19 @@
     <!-- revistas:home -->
     <div class="rev-home">
       <div class="rev-home__texto">
-        <p class="rev-home__kicker">Revista do Sincor SC · Nº 17 · Outubro de 2026</p>
-        <h2 class="rev-home__titulo">Sincor Itinerante leva informação, conhecimento e aproximação aos corretores de Joinville</h2>
-        <p class="rev-home__resumo">Veja como foi o Encontro da Mulher Corretora de Seguros de Santa Catarina 2026, com o tema Protagonistas do Seguro.</p>
-        <p class="rev-home__resumo">Leia a versão on-line das revistas do Sincor SC: 14 edições e 2 publicações especiais no acervo.</p>
+        <p class="rev-home__kicker">Revista do Sincor SC · Nº 18 · Dezembro de 2026</p>
+        <h2 class="rev-home__titulo">Melhores do Ano 2026: Mercado Segurador Catarinense</h2>
+        <p class="rev-home__resumo">Jantar de comemoração aos 65 anos do Sincor-SC.</p>
+        <p class="rev-home__resumo">Leia a versão on-line das revistas do Sincor SC: 15 edições e 2 publicações especiais no acervo.</p>
         <div class="rev-home__acoes">
-          <a class="rev-home__cta" href="https://online.fliphtml5.com/vhxlb/RevistaSincor_Outubro26_Sepradas/" target="_blank" rel="noopener noreferrer">Ler a edição Nº 17<span class="sr-only"> (abre o leitor digital em nova aba)</span></a>
+          <a class="rev-home__cta" href="https://online.fliphtml5.com/vhxlb/RevistaSincor_Dezembro26_Web/" target="_blank" rel="noopener noreferrer">Ler a edição Nº 18<span class="sr-only"> (abre o leitor digital em nova aba)</span></a>
           <a class="rev-home__link" href="revistas.html">Ver todas as revistas</a>
         </div>
       </div>
       <a class="rev-home__pilha" href="revistas.html" tabindex="-1" aria-hidden="true">
-        <img class="rev-home__capa rev-home__capa--3" src="imagens/revistas/revista-15-maio-2026-360.webp" srcset="imagens/revistas/revista-15-maio-2026-360.webp 1x, imagens/revistas/revista-15-maio-2026-720.webp 2x" alt="" width="360" height="480" loading="lazy" decoding="async">
-        <img class="rev-home__capa rev-home__capa--2" src="imagens/revistas/revista-16-junho-2026-360.webp" srcset="imagens/revistas/revista-16-junho-2026-360.webp 1x, imagens/revistas/revista-16-junho-2026-720.webp 2x" alt="" width="360" height="480" loading="lazy" decoding="async">
-        <img class="rev-home__capa rev-home__capa--1" src="imagens/revistas/revista-17-outubro-2026-360.webp" srcset="imagens/revistas/revista-17-outubro-2026-360.webp 1x, imagens/revistas/revista-17-outubro-2026-720.webp 2x" alt="" width="360" height="480" loading="lazy" decoding="async">
+        <img class="rev-home__capa rev-home__capa--3" src="imagens/revistas/revista-16-junho-2026-360.webp" srcset="imagens/revistas/revista-16-junho-2026-360.webp 1x, imagens/revistas/revista-16-junho-2026-720.webp 2x" alt="" width="360" height="480" loading="lazy" decoding="async">
+        <img class="rev-home__capa rev-home__capa--2" src="imagens/revistas/revista-17-outubro-2026-360.webp" srcset="imagens/revistas/revista-17-outubro-2026-360.webp 1x, imagens/revistas/revista-17-outubro-2026-720.webp 2x" alt="" width="360" height="480" loading="lazy" decoding="async">
+        <img class="rev-home__capa rev-home__capa--1" src="imagens/revistas/revista-18-dezembro-2026-360.webp" srcset="imagens/revistas/revista-18-dezembro-2026-360.webp 1x, imagens/revistas/revista-18-dezembro-2026-720.webp 2x" alt="" width="360" height="480" loading="lazy" decoding="async">
       </a>
     </div>
     <!-- /revistas:home -->
@@ -893,7 +931,7 @@
         <span class="text-slate-300 font-light text-lg">|</span>
         <h2 class="text-lg sm:text-xl font-extrabold text-sincor-900">Benefícios do Associado Sincor-SC</h2>
       </div>
-      <span class="text-xs text-slate-500 font-medium">Conheça os 6 pilares oficiais de benefícios para PF e PJ</span>
+      <a href="beneficios.html" class="inline-flex items-center min-h-[44px] text-sm font-bold text-sincor-900 underline decoration-sincor-gold/60 underline-offset-4 hover:text-sincor-goldDark">Ver todos os convênios</a>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14 scene-3d">
@@ -935,11 +973,11 @@
           </div>
           <div>
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-sincor-goldDark">Pilar 03</span>
-            <h3 class="text-base font-extrabold text-sincor-900">Seguro de Vida & RC</h3>
+            <h3 class="text-base font-extrabold text-sincor-900">Seguro de Vida</h3>
           </div>
         </div>
         <p class="text-xs text-slate-600 leading-relaxed">
-          Proteção financeira com Seguro de Vida em Grupo para corretores e condições exclusivas em RC Profissional (E&O).
+          Proteção financeira com Seguro de Vida em Grupo para corretores.
         </p>
       </div>
 
@@ -954,24 +992,24 @@
           </div>
         </div>
         <p class="text-xs text-slate-600 leading-relaxed">
-          Descontos em instituições de ensino, hotelaria em Santa Catarina, plataformas de multicálculo e serviços empresariais.
+          Descontos em instituições de ensino voltadas ao corretor, hotelaria em Santa Catarina, plataformas de multicálculo, serviços empresariais e IA específica para corretores de seguros e sua empresa.
         </p>
       </div>
 
-      <div class="card-3d bg-sincor-900 text-white rounded-2xl p-6 border border-sincor-gold/50 shadow-lg">
+      <a href="multicalculo.html" class="card-3d block bg-sincor-900 text-white rounded-2xl p-6 border border-sincor-gold/50 shadow-lg hover:border-sincor-gold transition">
         <div class="flex items-center gap-3.5 mb-3">
           <div class="w-11 h-11 rounded-full bg-sincor-gold text-sincor-950 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
           </div>
           <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-sincor-goldLight">Pilar 05 • Destaque</span>
-            <h3 class="text-base font-extrabold text-white">Certificado Digital</h3>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-sincor-goldLight">Pilar 05 • Novidade</span>
+            <h3 class="text-base font-extrabold text-white">Multicálculo Sincor SC</h3>
           </div>
         </div>
         <p class="text-xs text-slate-200 leading-relaxed">
-          Corretores associados ao Sincor-SC contam com descontos exclusivos e validação ágil para emissão de e-CPF e e-CNPJ.
+          Chegou a ferramenta que vai facilitar seu dia a dia: a tecnologia a favor do associado. Conheça a apresentação e solicite o acesso.
         </p>
-      </div>
+      </a>
 
       <div class="card-3d bg-white rounded-2xl p-6 border border-slate-200/90 shadow-editorial hover:border-sincor-gold transition">
         <div class="flex items-center gap-3.5 mb-3">
@@ -1015,11 +1053,6 @@
               <td class="p-4 sm:p-5 font-semibold text-slate-800">Carteira Digital Mobile ID + Voto Auditado "Melhores do Ano"</td>
               <td class="p-4 sm:p-5 text-center font-bold text-emerald-600">Incluso</td>
               <td class="p-4 sm:p-5 text-center font-extrabold text-emerald-700 bg-amber-50/30 border-l border-amber-200/40">Incluso p/ Sócios</td>
-            </tr>
-            <tr>
-              <td class="p-4 sm:p-5 font-semibold text-slate-800">Certificado Digital ICP-Brasil com Desconto Associado</td>
-              <td class="p-4 sm:p-5 text-center text-slate-700">e-CPF</td>
-              <td class="p-4 sm:p-5 text-center font-bold text-sincor-900 bg-amber-50/30 border-l border-amber-200/40">e-CNPJ + e-CPF Sócios</td>
             </tr>
             <tr>
               <td class="p-4 sm:p-5 font-semibold text-slate-800">Acesso à Rede de Convênios, Saúde e Capacitação</td>
@@ -1477,7 +1510,7 @@
           <ul class="grid grid-cols-2 gap-2 text-slate-400">
             <li><a href="quem-somos.html" class="hover:text-sincor-goldLight">Quem somos</a></li>
             <li><a href="diretoria.html" class="hover:text-sincor-goldLight">Diretoria</a></li>
-            <li><a href="#beneficios" class="hover:text-sincor-goldLight">Benefícios</a></li>
+            <li><a href="beneficios.html" class="hover:text-sincor-goldLight">Benefícios</a></li>
             <li><a href="convencoes-coletivas.html" class="hover:text-sincor-goldLight">Convenções Coletivas</a></li>
             <li><a href="documentos/ESTATUTO-SOCIAL-AGE_20190819_Sincor_SC.pdf" target="_blank" rel="noopener" class="hover:text-sincor-goldLight">Estatuto Social<span class="sr-only"> (PDF, abre em nova aba)</span></a></li>
             <li><button onclick="openAuthModal('login')" class="hover:text-sincor-goldLight">Área do Associado</button></li>

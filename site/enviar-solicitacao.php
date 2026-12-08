@@ -1,6 +1,6 @@
 <?php
 /**
- * Recebe as solicitações do Selo Corretor Associado, do Cartão do Empresário e da Ouvidoria e envia por e-mail ao Sincor SC.
+ * Recebe as solicitações do Selo Corretor Associado, do Cartão do Empresário, da Ouvidoria e do Multicálculo e envia por e-mail ao Sincor SC.
  * Validação, proteções e envio ficam em inc/formularios.php (comum a todos os formulários).
  */
 declare(strict_types=1);
@@ -8,7 +8,7 @@ define('SINCOR_FORM', true);
 require __DIR__ . '/inc/formularios.php';
 
 $tipo = $_POST['tipo'] ?? '';
-if (!in_array($tipo, ['selo', 'cartao', 'ouvidoria'], true)) {
+if (!in_array($tipo, ['selo', 'cartao', 'ouvidoria', 'multicalculo'], true)) {
     responder(400, ['ok' => false, 'mensagem' => 'Formulário inválido.']);
 }
 $envio = iniciar_envio($tipo);
@@ -85,6 +85,29 @@ if ($tipo === 'ouvidoria') {
         ['Aceite do termo e da Política de Privacidade', 'Sim, aceitou'],
     ];
     $assunto = ['Solicitação do Selo Corretor Associado', $valores['nome']];
+} elseif ($tipo === 'multicalculo') {
+    // Mesmos campos da página original do Sincor SC (multicalculo); as duas confirmações são opcionais, como lá
+    $campos = [
+        'corretora'   => ['Nome da corretora', true, 150, null],
+        'responsavel' => ['Nome do responsável pela corretora', true, 120, null],
+        'whatsapp'    => ['WhatsApp de contato', true, 15, 'telefone'],
+        'email'       => ['E-mail de contato', true, 120, 'email'],
+        'filiado'     => ['A corretora é filiada ao Sincor/SC?', true, 3, 'sim_nao'],
+        'autorizo'    => ['Autoriza o contato para confirmação das informações', false, 3, 'aceite'],
+        'confirmo'    => ['Confirma que leu a apresentação do produto', false, 3, 'aceite'],
+    ];
+    validar_campos($campos + $aceite, $valores, $erros);
+    if ($erros) responder(422, ['ok' => false, 'mensagem' => 'Confira os campos destacados.', 'erros' => $erros]);
+
+    $simNao = fn(string $v): string => $v === 'sim' ? 'Sim' : 'Não';
+    foreach (['corretora', 'responsavel', 'whatsapp', 'email'] as $nome) $blocos['Corretora'][] = [$campos[$nome][0], $valores[$nome]];
+    $blocos['Corretora'][] = [$campos['filiado'][0], $valores['filiado'] === 'sim' ? 'Sim, sou filiado' : 'Não sou filiado'];
+    $blocos['Confirmações'] = [
+        [$campos['autorizo'][0], $simNao($valores['autorizo'])],
+        [$campos['confirmo'][0], $simNao($valores['confirmo'])],
+        ['Aceite da Política de Privacidade', 'Sim, aceitou'],
+    ];
+    $assunto = ['Solicitação de contato do Multicálculo', $valores['corretora']];
 } else {
     $REGIMES = ['Simples Nacional', 'Lucro Presumido', 'Lucro Real'];
     $VINCULOS = ['Sócio(a)', 'Dependente'];

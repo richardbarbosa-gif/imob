@@ -14,9 +14,13 @@ BANNERS = {
     '22.jpg': ('melhores_do_ano', [800, 1280, 2000]),
     # Mesma arte do banner do site original (Banner_revistas_sincor_1920x600px-scaled.jpg, 2560x800), 16:5
     'revistas_digitais.jpg': ('revistas_digitais', [800, 1280, 2000]),
+    # Banners do carrossel do site original que faltavam (08/12/2026), mesmos arquivos de sincor-sc.com.br
+    'AF_Banner_Multicalculo.png': ('multicalculo', [640, 1080]),            # 1080x400: arte de outro formato
+    '28455-SINCOR-Banner-1920x600.jpg.jpeg': ('uniodonto', [800, 1280, 1920]),  # 1920x600, 16:5
+    'PARCERIA_SINCOR_2024_SINCOR-SC.png': ('ens', [800, 1280, 1903]),        # 1903x600, quase 16:5
 }
 # Artes de outra proporção: ganham um fundo (a própria arte, ampliada e desfocada) para a moldura 16:5
-COM_FUNDO = {'cartao_empresario'}
+COM_FUNDO = {'cartao_empresario', 'multicalculo'}
 EVENTOS = {
     'Captura-de-tela-2026-04-17-154452.png': 'congresso-brasileiro-2026',
     'Captura-de-tela-2026-07-23-145251.png': 'encontro-da-mulher-2026',

@@ -1,7 +1,7 @@
 # Briefing do projeto — Sincor SC
 
 > Registro vivo dos requisitos. Toda decisão de arquitetura deve rastrear até aqui.
-> Última atualização: 2026-11-13
+> Última atualização: 2026-12-08
 
 ## 1. Contexto
 
@@ -24,7 +24,7 @@
 - **Sincor SP (benchmark)**: destaques em carrossel, faixa "seja associado", agenda com evento principal, revista, notícias,
   TV, cursos, depoimentos, app do associado, newsletter e rodapé completo.
 
-## 2. Páginas (11 listadas)
+## 2. Páginas (10 listadas)
 
 1. Home — destaques, notícias, eventos, CTA
 2. Sobre Nós
@@ -34,9 +34,11 @@
 6. Calendário de Eventos — inscrição integrada
 7. Notícias do Mercado — blog dinâmico
 8. Seguradoras Parceiras
-9. Certificado Digital
-10. Seguro de Vida
-11. Revistas — acervo com download
+9. Seguro de Vida (em Convênios e benefícios, `site/beneficios.html`)
+10. Revistas — acervo com download
+
+Certificado Digital saiu do escopo em 08/12/2026: o Sincor SC não trabalha com certificado digital (documento HOME.docx do cliente).
+Convênios e benefícios (`site/beneficios.html`) entrou com o conteúdo das três páginas de convênios do site original.
 
 ## 3. Funcionalidades
 

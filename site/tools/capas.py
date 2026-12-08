@@ -10,6 +10,7 @@ QUALIDADE = 82
 TETO_KB = 150  # orçamento do projeto por imagem: a qualidade desce até caber
 # arquivo baixado do site original -> nome final (1.png a 15.png: ordem da página original em 12/11/2026)
 CAPAS = {
+    'revista-18-dezembro-2026.webp': 'revista-18-dezembro-2026',  # página 1 do leitor FlipHTML5 (link enviado pelo cliente em 08/12/2026)
     'revista-17-outubro-2026.png': 'revista-17-outubro-2026',  # publicada no original em 12/11/2026
     '1.png': 'revista-16-junho-2026', '2.png': 'revista-15-maio-2026', '3.png': 'revista-14-dezembro-2025',
     '4.png': 'revista-13-2025', '5.jpg': 'revista-12-2025', '6.jpg': 'revista-11-2025', '7.png': 'revista-10-2024',
