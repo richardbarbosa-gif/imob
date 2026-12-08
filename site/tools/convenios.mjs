@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dados = JSON.parse(fs.readFileSync(path.join(root, 'tools/convenios.json'), 'utf8'));
 const esc = (s) => String(s).replace(/\s+/g, ' ').trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Texto visível: sem quebra em "Sincor-SC" nem entre "R$" e o valor
-const txt = (s) => esc(s).replace(/R\$ /g, 'R$&nbsp;').replace(/Sincor-SC/g, '<span class="whitespace-nowrap">Sincor-SC</span>');
+const txt = (s) => esc(s).replace(/R\$ /g, () => 'R$&nbsp;').replace(/Sincor-SC/g, '<span class="whitespace-nowrap">Sincor-SC</span>');
 const digitos = (s) => String(s).replace(/\D/g, '');
 const NOVA_ABA = '<span class="sr-only"> (abre em nova aba)</span>';
 const EXT = 'target="_blank" rel="noopener noreferrer"';
