@@ -1,0 +1,6 @@
+# Sincor SC (gerado por tools/seo.mjs)
+User-agent: *
+Allow: /
+Disallow: /inc/
+
+Sitemap: https://sincor-sc.com.br/sitemap.xml

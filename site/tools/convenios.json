@@ -101,7 +101,7 @@
               "destaque": true,
               "resumo": "A plataforma exclusiva de multicálculo e gestão operacional para os associados, em parceria com a Gerencía Sistemas. Planos a partir de R$ 69,90 por mês.",
               "destaques": ["Multicálculo de seguros", "Cadastro ilimitado de clientes, produtores e colaboradores", "Controle de propostas e apólices, agenda de renovações e relatórios"],
-              "cta": { "href": "multicalculo.html", "texto": "Conhecer o Multicálculo" }
+              "cta": { "href": "multicalculo", "texto": "Conhecer o Multicálculo" }
             },
             {
               "id": "ediweb",
@@ -157,7 +157,7 @@
               "nome": "Cartão do Empresário: Sesc e Senac",
               "rotulo": "FecomércioSC",
               "resumo": "O Sincor-SC, em parceria com a FecomércioSC, estende os benefícios do Sesc e do Senac aos corretores de seguros, seus sócios e dependentes. R$ 20,00 por usuário.",
-              "cta": { "href": "cartao-do-empresario.html", "texto": "Ver o passo a passo e pedir o cartão" }
+              "cta": { "href": "cartao-do-empresario", "texto": "Ver o passo a passo e pedir o cartão" }
             },
             {
               "id": "sesc",

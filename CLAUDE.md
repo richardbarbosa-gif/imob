@@ -260,6 +260,32 @@ digital (tirado da Home, dos menus e da tabela PF × PJ).
 >   Academia Mega e do Top Wellness, telefones de 8 dígitos sem o 9 (Global Serviços, Stampa, Top Wellness), tabela do
 >   CFP da Clínica Oliveira; (4) o formulário do Multicálculo vai para administrativo@sincor-sc.com.br.
 
+> **SEO profissional (08/12, 2ª parte):**
+> - **URLs limpas**: todos os links internos são `/`, `quem-somos`, `beneficios#oxxy` (sem `.html`). O `site/.htaccess`
+>   serve `pagina.html` em `/pagina`, manda `/pagina.html` e `/pagina/` com 301 para `/pagina`, mostra `404.html`
+>   (com `<base href="/">`, funciona em qualquer profundidade), bloqueia listagem de pastas e, no domínio oficial, força
+>   https sem www. **Teste local com o roteador que imita o .htaccess:**
+>   `php -S 127.0.0.1:8765 -t site site/tools/servidor-local.php` (ele **não** simula os redirecionamentos do WordPress).
+> - **Fonte única do SEO: `site/tools/seo.json`** + `tools/seo.mjs` (já roda no `npm run publicar`): escreve em cada
+>   página o bloco `<!-- seo:head -->` (title, description, canonical, Open Graph, Twitter, theme-color, ícones, JSON-LD:
+>   `WorkersUnion` + `WebSite` na Home, `WebPage` + `BreadcrumbList` nas internas), gera `sitemap.xml` e `robots.txt` e
+>   o bloco de redirecionamentos do `.htaccess` (páginas e PDFs do WordPress antigo, inclusive os 35 PDFs das convenções
+>   pelo campo `original` do `convencoes.json`). **Página nova = entrada em `seo.json`, senão o script falha.**
+>   Nunca editar à mão o que está entre os marcadores. Redirecionamento de `/pagina/` com o mesmo nome da página nova
+>   não entra (o gerador pula: casaria `/pagina` e faria laço; aconteceu na 1ª publicação, corrigido em 2 min).
+> - **Prévia não indexa por cabeçalho**, não por meta: `X-Robots-Tag: noindex, nofollow` só quando o host termina em
+>   `hostingersite.com`. No domínio oficial o site já nasce indexável, sem passo manual. (A Hostinger também serve um
+>   robots.txt próprio no domínio temporário.)
+> - Home ganhou `<main>` e `h1` (oculto visualmente; "O que temos de novo" virou h2); títulos do rodapé e do modal
+>   viraram h2 sem mudar o visual (comparação pixel a pixel das 15 páginas: idênticas). Imagem de compartilhamento
+>   `imagens/compartilhar/sincor-sc.jpg` (1200x630, logo oficial), `apple-touch-icon.png` e logo 600 px para o JSON-LD.
+> - O CDN da Hostinger recomprime JPG/PNG (o arquivo servido é menor que o do repositório); HTML, CSS, JS, WebP e PDF
+>   saem idênticos.
+> - **No lançamento (domínio sincor-sc.com.br):** Search Console (propriedade de domínio) + envio do `sitemap.xml`;
+>   Perfil da Empresa no Google com o mesmo nome, endereço e telefone do JSON-LD; GA4 só após consentimento; trocar os
+>   302 de `/noticias/`, `/sincor-sc-tv/`, `/contato/` e `/links-uteis/` quando essas páginas existirem; tirar as fotos
+>   de banco (Unsplash) dos cartões "Acesso rápido" e da TV na Home.
+
 Fase atual: **site oficial em construção em `site/`** (HTML + Tailwind compilado + PHP na Hostinger, sem banco de dados
 por enquanto), publicado na prévia `lightcoral-dolphin-948661.hostingersite.com`, que o Richard manda ao cliente a cada
 entrega. O conteúdo chega aos poucos; cada material novo entra quando o cliente envia. As versões abaixo (`prototipo/`)
@@ -306,6 +332,9 @@ clínica. Direção de arte única: maquete branca, detalhes dourados, base laqu
   (compila `assets/css/tailwind.css` e versiona CSS/JS com `?v=<hash>`).
 - Cabeçalho/rodapé: `node site/tools/sync-layout.mjs`; revistas: `node site/tools/revistas.mjs`; diretoria e
   convenções: `node site/tools/institucional.mjs`.
+- SEO (title, description, OG, JSON-LD, sitemap, robots, redirecionamentos): edite `site/tools/seo.json`; o
+  `npm run publicar` roda `seo.mjs`. Convênios: `node site/tools/convenios.mjs`.
+- **Publicar o `.htaccess` exige teste antes** numa pasta temporária da prévia: erro nele derruba o site inteiro.
 - Publicar na Hostinger: subir `site/` sem `tools/` nem `.hostinger/` (ver `site/.hostinger/site.json`) para a
   `public_html` da prévia, depois conferir a prévia no ar. `sincor-smtp.php` fica fora da `public_html` e não é sobrescrito.
 

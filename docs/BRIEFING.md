@@ -61,6 +61,9 @@ Convênios e benefícios (`site/beneficios.html`) entrou com o conteúdo das tr�
 
 - Responsivo (desktop, tablet, mobile)
 - SEO on-page: meta tags, URLs amigáveis, schema markup
+  (feito em 08/12 no `site/`: URLs limpas, title/description/OG/JSON-LD por página a partir de `site/tools/seo.json`,
+  sitemap.xml, robots.txt, 404 e 301 das URLs e PDFs do WordPress antigo; falta só o que depende do domínio oficial:
+  Search Console, Perfil da Empresa no Google e GA4 com consentimento)
 - Google Analytics com eventos de conversão (com consentimento LGPD)
 - Login de membros, formulário de adesão, calendário com inscrição
 - Votação autenticada por código

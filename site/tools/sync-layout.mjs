@@ -1,6 +1,6 @@
 // Copia o cabeçalho e o rodapé da Home (index.html) para as outras páginas do site.
 // A Home é a fonte: edite o menu, o cabeçalho ou o rodapé lá e rode:  node tools/sync-layout.mjs
-// Nas outras páginas, os links internos (#secao) passam a apontar para index.html#secao
+// Nas outras páginas, os links internos (#secao) passam a apontar para /#secao (URLs limpas, ver .htaccess)
 // e o que está entre <!-- so-na-home --> e <!-- /so-na-home --> é removido.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES = [
   'seja-associado.html', 'seja-associado-pessoa-fisica.html', 'seja-associado-pessoa-juridica.html',
-  'selo-corretor-associado.html', 'cartao-do-empresario.html', 'eventos.html', 'politica-de-privacidade.html', 'revistas.html', 'quem-somos.html', 'diretoria.html', 'convencoes-coletivas.html', 'ouvidoria.html', 'multicalculo.html', 'beneficios.html',
+  'selo-corretor-associado.html', 'cartao-do-empresario.html', 'eventos.html', 'politica-de-privacidade.html', 'revistas.html', 'quem-somos.html', 'diretoria.html', 'convencoes-coletivas.html', 'ouvidoria.html', 'multicalculo.html', 'beneficios.html', '404.html',
 ];
 const REGIONS = ['topo', 'rodape'];
 
@@ -24,8 +24,8 @@ function region(html, name, file) {
 
 const forSubpage = (html) => html
   .replace(/[ \t]*<!-- so-na-home\b[\s\S]*?<!-- \/so-na-home -->\n?/g, '')
-  .replace(/href="#home"/g, 'href="index.html"')
-  .replace(/href="#([a-z][\w-]*)"/g, 'href="index.html#$1"');
+  .replace(/href="#home"/g, 'href="/"')
+  .replace(/href="#([a-z][\w-]*)"/g, 'href="/#$1"');
 
 for (const page of PAGES) {
   const file = path.join(root, page);

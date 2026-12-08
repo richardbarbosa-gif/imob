@@ -128,7 +128,7 @@ ${exec.pessoas.map((p) => `          <li><img src="imagens/diretoria/${p.foto}.w
         <ul class="home-dir__regioes">
 ${reg.regioes.map((r) => `          <li>${esc(r)}</li>`).join('\n')}
         </ul>
-        <a class="home-dir__cta" href="diretoria.html">Conheça a diretoria completa</a>
+        <a class="home-dir__cta" href="diretoria">Conheça a diretoria completa</a>
       `;
 }
 

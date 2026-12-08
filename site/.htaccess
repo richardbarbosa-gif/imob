@@ -1,0 +1,96 @@
+# Sincor SC: regras do servidor (LiteSpeed da Hostinger). Testadas na prévia antes de publicar.
+# O bloco "seo:redirecionamentos" é gerado por tools/seo.mjs a partir de tools/seo.json: não edite à mão.
+
+Options -Indexes
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+
+# Prévia (*.hostingersite.com): o Google nunca indexa. No domínio oficial o cabeçalho não vai,
+# e o site já nasce indexável, sem passo manual no dia da publicação.
+SetEnvIf Host "hostingersite\.com$" PREVIA
+Header always set X-Robots-Tag "noindex, nofollow" env=PREVIA
+
+# Proteções básicas (não mudam nada para o visitante)
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+RewriteEngine On
+
+# Domínio oficial: uma só versão do site (https e sem www). Não atua na prévia.
+RewriteCond %{HTTP_HOST} ^www\.sincor-sc\.com\.br$ [NC]
+RewriteRule ^ https://sincor-sc.com.br%{REQUEST_URI} [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^sincor-sc\.com\.br$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://sincor-sc.com.br%{REQUEST_URI} [R=301,L,NE]
+
+# seo:redirecionamentos (gerado por tools/seo.mjs: edite tools/seo.json)
+RewriteRule ^convenios-estaduais/?$ /beneficios#estaduais [R=301,L,NE]
+RewriteRule ^convenios-regionais-oeste/?$ /beneficios#oeste [R=301,L,NE]
+RewriteRule ^convenios-regionais-vale-do-itajai/?$ /beneficios#vale-do-itajai [R=301,L,NE]
+RewriteRule ^associe-se/?$ /seja-associado [R=301,L,NE]
+RewriteRule ^associe-se-pessoa-fisica/?$ /seja-associado-pessoa-fisica [R=301,L,NE]
+RewriteRule ^associe-se-pessoa-juridica/?$ /seja-associado-pessoa-juridica [R=301,L,NE]
+RewriteRule ^publicacoes/?$ /revistas [R=301,L,NE]
+RewriteRule ^pagina-exemplo/?$ / [R=301,L,NE]
+RewriteRule ^noticias/?$ /#noticias [R=302,L,NE]
+RewriteRule ^sincor-sc-tv/?$ /#tv [R=302,L,NE]
+RewriteRule ^contato/?$ /#visite [R=302,L,NE]
+RewriteRule ^links-uteis/?$ / [R=302,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/ESTATUTO-SOCIAL-AGE_20190819_Sincor_SC\.pdf$ /documentos/ESTATUTO-SOCIAL-AGE_20190819_Sincor_SC.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/Regimento_Interno-Sincor_SC\.pdf$ /documentos/Regimento_Interno-Sincor_SC.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2026/08/APRESENTACAO-DO-MULTICALCULO-SINCOR-24_07_2026-2\.pdf$ /documentos/APRESENTACAO-DO-MULTICALCULO-SINCOR-24_07_2026-2.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/prev-f-088-sincorproposta-vgbl-madrid-i-com-protecao-familiar-032015\.pdf$ /documentos/prev-f-088-sincorproposta-vgbl-madrid-i-com-protecao-familiar-032015.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2020/01/prev-f-088-sincorproposta-vgbl-madrid-i-com-protecao-familiar-032015\.pdf$ /documentos/prev-f-088-sincorproposta-vgbl-madrid-i-com-protecao-familiar-032015.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2026/06/CCT-2026-BNU-11-06-26-CORRETORES\.pdf$ /documentos/convencoes/2026/CCT-2026-BNU-11-06-26-CORRETORES.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2026/06/Resumo-CCT-2026-Corretores\.pdf$ /documentos/convencoes/2026/Resumo-CCT-2026-Corretores.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2026/02/Convencao-Coletiva-2026-Florianopolis\.pdf$ /documentos/convencoes/2026/Convencao-Coletiva-2026-Florianopolis.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2026/02/Resumo-Florianopolis\.pdf$ /documentos/convencoes/2026/Resumo-Florianopolis.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2025/01/CCT-2025-BNU-SINCOR-\.pdf$ /documentos/convencoes/2025/CCT-2025-BNU-SINCOR-.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2025/01/CCT-2025-BNU-RESUMO-SINCOR-\.pdf$ /documentos/convencoes/2025/CCT-2025-BNU-RESUMO-SINCOR-.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2025/01/CCT-2025-Florianopolis-Assinada\.pdf$ /documentos/convencoes/2025/CCT-2025-Florianopolis-Assinada.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2025/01/Resumo-CCT-2025-Florianopolis-Assinada\.pdf$ /documentos/convencoes/2025/Resumo-CCT-2025-Florianopolis-Assinada.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/CCT_2024_BNU_Versao_final\.docx-1\.pdf$ /documentos/convencoes/2024/CCT_2024_BNU_Versao_final.docx-1.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/CCT_2024_Fpolis_versao_final_\.docx\.pdf$ /documentos/convencoes/2024/CCT_2024_Fpolis_versao_final_.docx.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/CCT_2024_Joinville__versao_final\.docx\.pdf$ /documentos/convencoes/2024/CCT_2024_Joinville__versao_final.docx.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/Resuno-CCT-2024-BNU\.pdf$ /documentos/convencoes/2024/Resuno-CCT-2024-BNU.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/Resuno-CCT-2024-FPOLIS\.pdf$ /documentos/convencoes/2024/Resuno-CCT-2024-FPOLIS.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/Resuno-CCT-2024-JOI\.pdf$ /documentos/convencoes/2024/Resuno-CCT-2024-JOI.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/CCT-2023-BNU-01\.02\.2023\.pdf$ /documentos/convencoes/2023/CCT-2023-BNU-01.02.2023.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/CCT_2023_Fpolis__01-02-23_final\.docx\.pdf$ /documentos/convencoes/2023/CCT_2023_Fpolis__01-02-23_final.docx.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/CCT-2022-BLUMENAU\.pdf$ /documentos/convencoes/2022/CCT-2022-BLUMENAU.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/CCT-2022-FLORIANOPOLIS\.pdf$ /documentos/convencoes/2022/CCT-2022-FLORIANOPOLIS.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/CCT-2022-JOINVILLE\.pdf$ /documentos/convencoes/2022/CCT-2022-JOINVILLE.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/CCT-2021-ASSINADA\.pdf$ /documentos/convencoes/2021/CCT-2021-ASSINADA.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/CCT-2020-Blumenau\.pdf$ /documentos/convencoes/2020/CCT-2020-Blumenau.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/Convencao-2019\.pdf$ /documentos/convencoes/2019/Convencao-2019.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/Resumo-Convencao-2019\.pdf$ /documentos/convencoes/2019/Resumo-Convencao-2019.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/CCT-JOINVILLE-2019\.pdf$ /documentos/convencoes/2019/CCT-JOINVILLE-2019.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/RESUMO-CCT-JOINVILLE-2019\.pdf$ /documentos/convencoes/2019/RESUMO-CCT-JOINVILLE-2019.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/2018_blumenau\.pdf$ /documentos/convencoes/2018/2018_blumenau.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/2018_blumenau_resumo\.pdf$ /documentos/convencoes/2018/2018_blumenau_resumo.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/2018_floripa\.pdf$ /documentos/convencoes/2018/2018_floripa.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/2018_floripa_resumo\.pdf$ /documentos/convencoes/2018/2018_floripa_resumo.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/2017_blumenau\.pdf$ /documentos/convencoes/2017/2017_blumenau.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/2017_blumenau_resumo\.pdf$ /documentos/convencoes/2017/2017_blumenau_resumo.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/2017_florianopolis\.pdf$ /documentos/convencoes/2017/2017_florianopolis.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/2017_florianopolis_resumo\.pdf$ /documentos/convencoes/2017/2017_florianopolis_resumo.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/2017_joinville\.pdf$ /documentos/convencoes/2017/2017_joinville.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/2017_joinville_resumo\.pdf$ /documentos/convencoes/2017/2017_joinville_resumo.pdf [R=301,L,NE]
+# /seo:redirecionamentos
+
+# URLs limpas: /index.html vira /, /pagina.html vira /pagina (só quando o visitante pede o .html)
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
+RewriteRule ^ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[\s?]
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# /pagina/ (com barra no fim) vira /pagina, quando existe pagina.html
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# /pagina mostra pagina.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]

@@ -74,10 +74,10 @@ ${dados.especiais.map((r) => cartao(r, r.rotulo, '          ')).join('\n')}
         <p class="rev-home__resumo">Leia a versão on-line das revistas do Sincor SC: ${edicoes.length} edições e ${dados.especiais.length} publicações especiais no acervo.</p>
         <div class="rev-home__acoes">
           <a class="rev-home__cta" ${externo(atual.link)}>Ler a edição ${num(atual.num)}${SETA}${NOVA_ABA}</a>
-          <a class="rev-home__link" href="revistas.html">Ver todas as revistas</a>
+          <a class="rev-home__link" href="revistas">Ver todas as revistas</a>
         </div>
       </div>
-      <a class="rev-home__pilha" href="revistas.html" tabindex="-1" aria-hidden="true">
+      <a class="rev-home__pilha" href="revistas" tabindex="-1" aria-hidden="true">
 ${edicoes.slice(0, 3).reverse().map((r, i) => `        ${capa(r.capa, { cls: `rev-home__capa rev-home__capa--${3 - i}` })}`).join('\n')}
       </a>
     </div>
