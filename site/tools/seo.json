@@ -61,6 +61,8 @@
     ["/noticias/", "/#noticias", 302],
     ["/sincor-sc-tv/", "/#tv", 302],
     ["/links-uteis/", "/", 302],
+    ["/wp-content/uploads/2024/08/ESTATUTO-SOCIAL-AGE_20190819_Sincor_SC.pdf", "/documentos/ESTATUTO-SOCIAL-AGE_20190819_Sincor_SC.pdf", 301],
+    ["/wp-content/uploads/2024/08/Regimento_Interno-Sincor_SC.pdf", "/documentos/Regimento_Interno-Sincor_SC.pdf", 301],
     ["/wp-content/uploads/2026/08/APRESENTACAO-DO-MULTICALCULO-SINCOR-24_07_2026-2.pdf", "/documentos/APRESENTACAO-DO-MULTICALCULO-SINCOR-24_07_2026-2.pdf", 301],
     ["/wp-content/uploads/2024/08/prev-f-088-sincorproposta-vgbl-madrid-i-com-protecao-familiar-032015.pdf", "/documentos/prev-f-088-sincorproposta-vgbl-madrid-i-com-protecao-familiar-032015.pdf", 301],
     ["/wp-content/uploads/2020/01/prev-f-088-sincorproposta-vgbl-madrid-i-com-protecao-familiar-032015.pdf", "/documentos/prev-f-088-sincorproposta-vgbl-madrid-i-com-protecao-familiar-032015.pdf", 301]

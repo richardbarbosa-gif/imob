@@ -193,7 +193,7 @@ if ($tipo === 'ouvidoria') {
     foreach ($endereco as $nome => [$rotulo]) $blocos['Endereço'][] = [$rotulo, $valores[$nome]];
     $blocos['Finalização'] = [
         ['Valor', 'R$ 20,00 anuais por usuário, pagos ao Sindicato após a validação dos documentos'],
-        ['Aceite da Política de Privacidade', 'Sim, aceitou'],
+        ['Aceite da Política de Privacidade e do envio dos dados ao Sesc SC e à FecomércioSC', 'Sim, aceitou'],
     ];
     $assunto = ['Cadastro do Cartão do Empresário', $valores['nome'] . ' · ' . ($titular ? 'titular' : 'dependente de ' . $valores['titular_nome'])];
 } else {

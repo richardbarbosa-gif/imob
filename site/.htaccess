@@ -23,10 +23,6 @@ RewriteCond %{HTTP_HOST} ^sincor-sc\.com\.br$ [NC]
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://sincor-sc.com.br%{REQUEST_URI} [R=301,L,NE]
 
-# Estatuto e Regimento interno só para associados (pedido do cliente em 12/12/2026). Enquanto não existe
-# a área do corretor com login, o download direto responde 403. Os PDFs continuam no servidor, intactos.
-RewriteRule ^documentos/(ESTATUTO-SOCIAL-AGE_20190819_Sincor_SC|Regimento_Interno-Sincor_SC)\.pdf$ - [F,L,NC]
-
 # seo:redirecionamentos (gerado por tools/seo.mjs: edite tools/seo.json)
 RewriteRule ^convenios-estaduais/?$ /beneficios [R=301,L,NE]
 RewriteRule ^convenios-regionais-oeste/?$ /beneficios [R=301,L,NE]
@@ -39,6 +35,8 @@ RewriteRule ^pagina-exemplo/?$ / [R=301,L,NE]
 RewriteRule ^noticias/?$ /#noticias [R=302,L,NE]
 RewriteRule ^sincor-sc-tv/?$ /#tv [R=302,L,NE]
 RewriteRule ^links-uteis/?$ / [R=302,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/ESTATUTO-SOCIAL-AGE_20190819_Sincor_SC\.pdf$ /documentos/ESTATUTO-SOCIAL-AGE_20190819_Sincor_SC.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2024/08/Regimento_Interno-Sincor_SC\.pdf$ /documentos/Regimento_Interno-Sincor_SC.pdf [R=301,L,NE]
 RewriteRule ^wp-content/uploads/2026/08/APRESENTACAO-DO-MULTICALCULO-SINCOR-24_07_2026-2\.pdf$ /documentos/APRESENTACAO-DO-MULTICALCULO-SINCOR-24_07_2026-2.pdf [R=301,L,NE]
 RewriteRule ^wp-content/uploads/2024/08/prev-f-088-sincorproposta-vgbl-madrid-i-com-protecao-familiar-032015\.pdf$ /documentos/prev-f-088-sincorproposta-vgbl-madrid-i-com-protecao-familiar-032015.pdf [R=301,L,NE]
 RewriteRule ^wp-content/uploads/2020/01/prev-f-088-sincorproposta-vgbl-madrid-i-com-protecao-familiar-032015\.pdf$ /documentos/prev-f-088-sincorproposta-vgbl-madrid-i-com-protecao-familiar-032015.pdf [R=301,L,NE]

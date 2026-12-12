@@ -48,9 +48,10 @@ estão guardados em `site/tools/convenios.json` (`_removidos_em_12_12_2026`). En
 - Login próprio, base única de cadastro, painel do associado
 - Votação "Melhores do Ano" com código único por associado (anti-fraude)
 - Inscrição em eventos com confirmação por e-mail
-- Conteúdo privado (circulares, documentos). Desde 12/12/2026 o Estatuto Social e o Regimento interno são só para
-  associados logados: saíram de todos os links públicos e o download direto responde 403 (`site/.htaccess`) até
-  existir a área do corretor, que deve servir os 2 PDFs depois do login.
+- Conteúdo privado (circulares, documentos). O cliente pediu (12/12/2026) o Estatuto Social e o Regimento interno só
+  para associados logados. Como ainda não existe login real, os 2 PDFs **continuam públicos** (decisão do Richard em
+  12/12) e passam a ser privados quando a área do associado entrar: PDFs fora da parte pública do servidor, entregues
+  só após o login, por link temporário.
 
 ### CMS / Admin
 - Publicação de notícias sem desenvolvedor, categorias, busca

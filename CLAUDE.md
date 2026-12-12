@@ -316,11 +316,12 @@ digital (tirado da Home, dos menus e da tabela PF × PJ).
 > - **Home:** saiu a linha "Carteira Digital Mobile ID + Voto Auditado" da tabela PF × PJ; **Comissões Técnicas ocultas**
 >   ("ainda não temos essas comissões definidas"; o bloco está no histórico do Git, commit 75b8431) e a Diretoria
 >   Executiva ocupa a largura toda (4 por linha no desktop); saíram os itens "Comissões" dos menus.
-> - **Estatuto e Regimento só para associados logados.** Como o login ainda é de demonstração, saíram de todos os
->   links públicos (menus, rodapé, "Veja também" de Quem somos, Diretoria e Convenções, cartão da Home, que virou
->   "Convenções Coletivas") e o download direto responde **403** por regra no `.htaccess` (testada numa pasta temporária
->   da prévia, depois apagada). Os PDFs continuam em `documentos/`, intactos, para a futura área do corretor. Os 301
->   dos PDFs do WordPress antigo saíram do `seo.json`.
+> - **Estatuto e Regimento: públicos até existir a área do associado** (decisão do Richard em 12/12, no mesmo dia).
+>   O cliente pediu "só para quem estiver logado", mas o login ainda é de demonstração: a restrição chegou a ser
+>   publicada (403 no `.htaccess`, links retirados) e foi **desfeita**, para quem aprova a prévia ver os documentos.
+>   Links, cartões do "Veja também", cartão "Estatuto & Convenções" da Home e os 301 dos PDFs do WordPress voltaram como
+>   estavam. **Quando a área do associado existir:** PDFs fora da `public_html`, entregues só após o login, por link
+>   temporário; quem não estiver logado vai para o login. Até lá, não religar o bloqueio por conta própria.
 > - **Benefícios:** sem regiões e só 10 convênios (CBCor, Socium, Assessoria jurídica, Multicálculo, ENS+, Cartão do
 >   Empresário, Sesc, Senac, Uniodonto, Oxxy) em 3 categorias; os 18 outros ficam em `_removidos_em_12_12_2026` no
 >   `convenios.json`, com os dados completos. O gerador não mostra os atalhos quando há um grupo só. Oxxy: texto novo
@@ -336,6 +337,10 @@ digital (tirado da Home, dos menus e da tabela PF × PJ).
 > - **Destinos de e-mail:** Ouvidoria → gerencia@sincor-sc.com.br; **Fale Conosco** (página nova `contato.html`, texto
 >   e campos da página Contato do original, com a mensagem obrigatória) → gerencia@ e administrativo@; os demais →
 >   administrativo@. Mapa em `$DESTINOS` no `enviar-solicitacao.php`; o `destino` do `sincor-smtp.php` continua só para teste.
+> - **Política de Privacidade (12/12):** parágrafo novo, "Cartão do Empresário": os dados e documentos do cadastro
+>   (inclusive de dependentes) são encaminhados ao Sesc SC e à FecomércioSC só para o cadastro, a emissão do cartão e os
+>   benefícios, e passam a seguir também as políticas dessas instituições; data de atualização no fim do texto. O aceite
+>   do formulário do Cartão avisa o repasse no momento do envio, e o e-mail ao Sindicato registra esse aceite.
 > - **A confirmar com o cliente:** listas de opções do cadastro do Sesc (categorias de dependente, escolaridade e faixas
 >   de renda; o site do Sesc SC não abre do nosso ambiente), "corretora associada" × "associado" no texto da Oxxy, e a
 >   nota "valores em vigor na apólice vigente desde 01/11/2014".
