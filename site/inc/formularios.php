@@ -6,7 +6,8 @@
  * - Valida tudo de novo aqui; a validação do navegador só ajuda quem preenche.
  * - Proteções contra robôs: campo-isca, tempo mínimo de preenchimento e limite de envios por hora.
  * - Envio por SMTP autenticado quando existe o arquivo sincor-smtp.php fora da pasta pública (ver config_smtp());
- *   sem ele, pela função mail() da hospedagem, que pode cair no spam. Para trocar o destino, mude DESTINO.
+ *   sem ele, pela função mail() da hospedagem, que pode cair no spam. O destino padrão é DESTINO; cada formulário
+ *   pode mandar para outros endereços (ver $DESTINOS em enviar-solicitacao.php).
  */
 declare(strict_types=1);
 
@@ -16,7 +17,7 @@ if (!defined('SINCOR_FORM')) {
 }
 
 const DESTINO = 'administrativo@sincor-sc.com.br';
-const LIMITE_POR_HORA = 5;            // envios por endereço IP, por formulário
+const LIMITE_POR_HORA = 5;            // envios por endereço IP, por formulário (padrão; iniciar_envio aceita outro)
 const TEMPO_MINIMO = 5;               // segundos: pessoas levam minutos; robôs, menos de 1
 const ANEXOS_MAX_MB = 20;             // soma dos anexos de um envio (e-mails acima de ~25 MB costumam ser recusados)
 const UFS = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
@@ -32,7 +33,7 @@ function responder(int $status, array $dados): void
  * Checagens comuns antes de ler os campos. Devolve o protocolo e o controle de limite do formulário.
  * Robô (campo-isca preenchido ou envio rápido demais) recebe "ok" para não aprender nada, e nada é enviado.
  */
-function iniciar_envio(string $formulario): array
+function iniciar_envio(string $formulario, int $limitePorHora = LIMITE_POR_HORA): array
 {
     header('Content-Type: application/json; charset=utf-8');
     header('X-Content-Type-Options: nosniff');
@@ -64,7 +65,7 @@ function iniciar_envio(string $formulario): array
     $agora = time();
     $envios = is_file($arquivo) ? (json_decode((string) file_get_contents($arquivo), true) ?: []) : [];
     $envios = array_values(array_filter($envios, fn($t) => is_int($t) && $t > $agora - 3600));
-    if (count($envios) >= LIMITE_POR_HORA) {
+    if (count($envios) >= $limitePorHora) {
         responder(429, ['ok' => false, 'mensagem' => 'Muitos envios em pouco tempo. Tente de novo mais tarde ou ligue para (47) 3326-8894.']);
     }
     return ['protocolo' => $protocolo, 'limite' => ['arquivo' => $arquivo, 'envios' => $envios]];
@@ -154,6 +155,8 @@ function erro_da_regra(string|array|null $regra, string $v): ?string
         'aceite'     => $v === 'sim' ? null : 'É preciso aceitar para enviar.',
         'passada'    => ($d = data_valida($v)) && $d <= $hoje ? null : 'Informe uma data válida, que não seja no futuro.',
         'nascimento' => ($d = data_valida($v)) && $d <= $hoje && $d->diff($hoje)->y >= 16 && $d->diff($hoje)->y <= 110 ? null : 'Confira a data de nascimento.',
+        // Qualquer idade (dependentes podem ser crianças), mas nunca no futuro
+        'nascimento_qualquer' => ($d = data_valida($v)) && $d <= $hoje && $d->diff($hoje)->y <= 110 ? null : 'Confira a data de nascimento.',
         default      => null,
     };
 }
@@ -227,8 +230,9 @@ function exibir_data(string $v): string
  * Envia o e-mail para o Sincor SC.
  * $blocos: título da seção => lista de [rótulo, valor já formatado para leitura].
  * $anexos: lista de anexos de ler_anexo(). "Responder" vai para $replyTo (e-mail de quem preencheu).
+ * $destinos: para quem vai (padrão: DESTINO).
  */
-function enviar_email(string $tipo, string $titulo, string $protocolo, array $blocos, array $anexos, string $replyTo): bool
+function enviar_email(string $tipo, string $titulo, string $protocolo, array $blocos, array $anexos, string $replyTo, array $destinos = [DESTINO]): bool
 {
     $h = fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $enviadoEm = (new DateTimeImmutable('now', new DateTimeZone('America/Sao_Paulo')))->format('d/m/Y \à\s H:i');
@@ -267,7 +271,7 @@ function enviar_email(string $tipo, string $titulo, string $protocolo, array $bl
     // 1º caminho: SMTP autenticado (caixa de e-mail real, com SPF/DKIM do domínio). É o que tira o e-mail do spam.
     $smtp = config_smtp();
     if ($smtp !== null) {
-        if (enviar_por_smtp($smtp, $assunto, $html, $texto, $anexos, $replyTo, $protocolo)) return true;
+        if (enviar_por_smtp($smtp, $assunto, $html, $texto, $anexos, $replyTo, $protocolo, $destinos)) return true;
         error_log("Sincor SC: SMTP falhou no envio $protocolo; tentando mail() da hospedagem");
     }
 
@@ -307,7 +311,7 @@ function enviar_email(string $tipo, string $titulo, string $protocolo, array $bl
     }
     $corpo .= "--$limite--\r\n";
 
-    $ok = mail(DESTINO, $assunto, $corpo, $cabecalhos, '-f' . $remetente);
+    $ok = mail(implode(', ', $destinos), $assunto, $corpo, $cabecalhos, '-f' . $remetente);
     if (!$ok) error_log("Sincor SC: falha no envio $protocolo ($tipo)");
     return $ok;
 }
@@ -333,7 +337,7 @@ function config_smtp(): ?array
 }
 
 /** Envia por SMTP autenticado (PHPMailer). Devolve false em qualquer falha, sem expor detalhes ao visitante. */
-function enviar_por_smtp(array $cfg, string $assunto, string $html, string $texto, array $anexos, string $replyTo, string $protocolo): bool
+function enviar_por_smtp(array $cfg, string $assunto, string $html, string $texto, array $anexos, string $replyTo, string $protocolo, array $destinos = [DESTINO]): bool
 {
     require_once __DIR__ . '/PHPMailer/Exception.php';
     require_once __DIR__ . '/PHPMailer/PHPMailer.php';
@@ -358,7 +362,8 @@ function enviar_por_smtp(array $cfg, string $assunto, string $html, string $text
 
         // O remetente precisa ser a própria caixa autenticada (ou um alias dela), senão o SPF/DKIM não alinham
         $m->setFrom((string) ($cfg['remetente'] ?? $cfg['usuario']), (string) ($cfg['nome'] ?? 'Site Sincor SC'), false);
-        $m->addAddress((string) ($cfg['destino'] ?? DESTINO));
+        // 'destino' no sincor-smtp.php é só para teste: troca todos os destinos por um endereço
+        foreach (isset($cfg['destino']) ? [(string) $cfg['destino']] : $destinos as $d) $m->addAddress($d);
         if (filter_var($replyTo, FILTER_VALIDATE_EMAIL)) $m->addReplyTo($replyTo);
         $m->MessageID = '<' . $protocolo . '.' . bin2hex(random_bytes(6)) . '@' . substr(strrchr($m->From, '@') ?: '@sincor-sc.com.br', 1) . '>';
         $m->addCustomHeader('Auto-Submitted', 'auto-generated');

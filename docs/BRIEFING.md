@@ -30,7 +30,7 @@
 2. Sobre Nós
 3. Seja Corretor Associado — tabela de benefícios PF vs PJ + formulário de adesão
 4. Diretoria e Delegados — mapa interativo por região de SC
-5. Comissões — filtro por especialidade
+5. Comissões — filtro por especialidade (oculta na Home desde 12/12/2026: "ainda não temos essas comissões definidas")
 6. Calendário de Eventos — inscrição integrada
 7. Notícias do Mercado — blog dinâmico
 8. Seguradoras Parceiras
@@ -39,6 +39,8 @@
 
 Certificado Digital saiu do escopo em 08/12/2026: o Sincor SC não trabalha com certificado digital (documento HOME.docx do cliente).
 Convênios e benefícios (`site/beneficios.html`) entrou com o conteúdo das três páginas de convênios do site original.
+Em 12/12/2026 (documento home extras2 do cliente) a página perdeu as regiões e ficou só com 10 convênios; os outros 18
+estão guardados em `site/tools/convenios.json` (`_removidos_em_12_12_2026`). Entrou a página Fale Conosco (`site/contato.html`).
 
 ## 3. Funcionalidades
 
@@ -46,7 +48,9 @@ Convênios e benefícios (`site/beneficios.html`) entrou com o conteúdo das tr�
 - Login próprio, base única de cadastro, painel do associado
 - Votação "Melhores do Ano" com código único por associado (anti-fraude)
 - Inscrição em eventos com confirmação por e-mail
-- Conteúdo privado (circulares, documentos)
+- Conteúdo privado (circulares, documentos). Desde 12/12/2026 o Estatuto Social e o Regimento interno são só para
+  associados logados: saíram de todos os links públicos e o download direto responde 403 (`site/.htaccess`) até
+  existir a área do corretor, que deve servir os 2 PDFs depois do login.
 
 ### CMS / Admin
 - Publicação de notícias sem desenvolvedor, categorias, busca
@@ -54,6 +58,7 @@ Convênios e benefícios (`site/beneficios.html`) entrou com o conteúdo das tr�
 - Painel admin para atualizações simples (notícias, eventos, revistas, associados)
 
 ### Carteira digital
+- **Em espera** (12/12/2026, cliente: "por enquanto não teremos esse Digital Mobile"); a linha saiu da tabela PF × PJ
 - Identidade visual Sincor, dados preenchidos do cadastro
 - Otimizada para celular (uso como identificação)
 

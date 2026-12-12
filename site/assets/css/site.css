@@ -393,3 +393,5 @@ html { scroll-padding-top: 6rem; }
 .home-dir__cta:hover { background: #0c2d6b; }
 .home-dir__cta svg { width: 16px; height: 16px; }
 .home-dir__cta:focus-visible { outline: 3px solid #a87214; outline-offset: 2px; }
+/* Diretoria da Home na largura toda (as Comissões Técnicas saíram em 12/12/2026): 4 diretores por linha no desktop */
+@media (min-width: 1024px) { .home-dir--larga .home-dir__lista { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

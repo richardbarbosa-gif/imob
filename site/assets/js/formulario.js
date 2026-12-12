@@ -1,7 +1,10 @@
-// Formulários do site (fichas de adesão, selo, cartão do empresário e ouvidoria): máscaras, endereço pelo CEP, listas de pessoas,
-// validação acessível e envio. O servidor valida tudo de novo: esta validação só existe para ajudar quem preenche.
+// Formulários do site (fichas de adesão, selo, cartão do empresário, ouvidoria, multicálculo e contato): máscaras, endereço
+// pelo CEP, listas de pessoas, campos condicionais, validação acessível e envio. O servidor valida tudo de novo: esta
+// validação só existe para ajudar quem preenche.
 // Configuração pelo HTML: data-mask, data-valida, data-label (nome curto no resumo de erros), data-msg (mensagem de
-// obrigatório) e, nas listas, data-repetidor / data-repetidor-modelo / data-repetidor-add.
+// obrigatório), data-se="campo=valor" (o bloco só aparece, e só conta, quando o rádio "campo" está em "valor"; vários
+// pares separados por espaço valem juntos), data-manter (o valor fica para o próximo cadastro, no botão
+// data-novo-cadastro) e, nas listas, data-repetidor / data-repetidor-modelo / data-repetidor-add.
 (function initFormulario(form) {
   if (!form) return;
   const startedAt = Date.now();
@@ -86,6 +89,8 @@
     cep: v => (digits(v).length === 8 ? '' : 'O CEP tem 8 números.'),
     passada: v => (v <= hoje() ? '' : 'A data não pode ser no futuro.'),
     nascimento: v => { const a = anos(v); return a >= 16 && a <= 110 ? '' : 'Confira a data de nascimento.'; },
+    // Qualquer idade (dependentes podem ser crianças), mas nunca no futuro
+    nascimento_qualquer: v => (v <= hoje() && anos(v) <= 110 ? '' : 'Confira a data de nascimento.'),
     inteiro: v => (/^\d{1,6}$/.test(v) ? '' : 'Use só números.')
   };
 
@@ -145,7 +150,9 @@
   }
 
   const ignorados = ['tipo', 'empresa_site'];
-  const controls = () => [...form.elements].filter(el => el.name && !ignorados.includes(el.name) && el.type !== 'submit' && el.type !== 'button');
+  const todos = () => [...form.elements].filter(el => el.name && !ignorados.includes(el.name) && el.type !== 'submit' && el.type !== 'button');
+  // Campo desativado (bloco condicional escondido) não é validado nem enviado
+  const controls = () => todos().filter(el => !el.disabled);
   // Um representante por grupo de rádio
   const uniqueControls = () => controls().filter((el, i, all) => el.type !== 'radio' || all.findIndex(o => o.name === el.name) === i);
 
@@ -159,7 +166,29 @@
     el.addEventListener(ev, () => { if (ev === 'change' || el.value.trim() || el.getAttribute('aria-invalid') === 'true') setError(el, check(el)); });
     el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') setError(el, check(el)); });
   }
-  controls().forEach(bind);
+  todos().forEach(bind);
+
+  /* ---------- Campos que dependem de outra resposta (data-se) ---------- */
+  const condicionais = [...form.querySelectorAll('[data-se]')];
+  // Em ordem de documento: um bloco que depende de outro bloco condicional já encontra o estado dele atualizado
+  function aplicarCondicoes() {
+    condicionais.forEach(box => {
+      const visivel = box.dataset.se.split(' ').every(par => {
+        const [nome, valor] = par.split('=');
+        const marcado = form.querySelector(`input[name="${CSS.escape(nome)}"]:checked:not(:disabled)`);
+        return Boolean(marcado) && marcado.value === valor;
+      });
+      box.hidden = !visivel;
+      box.querySelectorAll('input, select, textarea').forEach(el => {
+        el.disabled = !visivel;
+        if (!visivel) setError(el, '');
+      });
+    });
+  }
+  if (condicionais.length) {
+    form.addEventListener('change', ev => { if (ev.target.type === 'radio') aplicarCondicoes(); });
+    aplicarCondicoes();
+  }
 
   /* ---------- Endereço pelo CEP (ViaCEP) ---------- */
   const cep = form.elements.cep;
@@ -323,4 +352,31 @@
       busy(false);
     }
   });
+
+  /* ---------- Cadastrar outra pessoa (um cadastro por pessoa, como no Cartão do Empresário) ---------- */
+  const novoCadastro = success && success.querySelector('[data-novo-cadastro]');
+  if (novoCadastro) {
+    novoCadastro.addEventListener('click', () => {
+      const guardados = [...form.querySelectorAll('[data-manter]')].map(el => [el, el.value]);
+      const cadastro = form.elements.cadastro;
+      const titular = cadastro && cadastro.value === 'titular' ? form.elements.nome.value
+        : (form.elements.titular_nome ? form.elements.titular_nome.value : '');
+      form.reset();
+      guardados.forEach(([el, valor]) => { el.value = valor; });
+      // Depois do titular vêm os dependentes: o próximo cadastro já começa como dependente dele
+      if (cadastro && titular) form.querySelector('input[name="cadastro"][value="dependente"]').checked = true;
+      aplicarCondicoes();
+      if (titular && form.elements.titular_nome) form.elements.titular_nome.value = titular;
+      todos().forEach(el => setError(el, ''));
+      const cepStatus = form.querySelector('#f-cep-status');
+      if (cepStatus) { cepStatus.textContent = ''; cepStatus.removeAttribute('data-tone'); }
+      summary.hidden = true;
+      success.hidden = true;
+      form.hidden = false;
+      setStatus('info', 'Novo cadastro: o endereço, o contato e o nome do titular continuam preenchidos. Confira antes de enviar.');
+      const alvo = (titular && form.elements.categoria) || form.querySelector('input:not([type="hidden"]):not([tabindex="-1"])');
+      alvo.scrollIntoView({ block: 'center' });
+      alvo.focus({ preventScroll: true });
+    });
+  }
 })(document.querySelector('form[data-formulario]'));

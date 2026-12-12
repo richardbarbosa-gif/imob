@@ -51,7 +51,7 @@ zero complacência, apontar caminho melhor quando existir, antecipar falhas, ser
 2. Sobre Nós
 3. Seja Corretor Associado (benefícios PF × PJ + formulário de adesão)
 4. Diretoria e Delegados (mapa interativo por região de SC)
-5. Comissões (filtro por especialidade)
+5. Comissões (filtro por especialidade; oculta desde 12/12/2026, até o cliente definir as comissões)
 6. Calendário de Eventos (inscrição integrada)
 7. Notícias do Mercado (blog dinâmico)
 8. Seguradoras Parceiras
@@ -312,6 +312,34 @@ digital (tirado da Home, dos menus e da tabela PF × PJ).
 >   como no quadro e no resto do texto; (5) o quadro do Afonso tem outro padrão gráfico (fonte, foto em cinza, creme mais
 >   amarelado): se o designer tiver a versão no padrão dos outros 8, é só trocar o arquivo e rodar `presidentes.py`.
 
+> **Correções do presidente e do jurídico, documento "home extras2" (12/12, 2ª rodada):**
+> - **Home:** saiu a linha "Carteira Digital Mobile ID + Voto Auditado" da tabela PF × PJ; **Comissões Técnicas ocultas**
+>   ("ainda não temos essas comissões definidas"; o bloco está no histórico do Git, commit 75b8431) e a Diretoria
+>   Executiva ocupa a largura toda (4 por linha no desktop); saíram os itens "Comissões" dos menus.
+> - **Estatuto e Regimento só para associados logados.** Como o login ainda é de demonstração, saíram de todos os
+>   links públicos (menus, rodapé, "Veja também" de Quem somos, Diretoria e Convenções, cartão da Home, que virou
+>   "Convenções Coletivas") e o download direto responde **403** por regra no `.htaccess` (testada numa pasta temporária
+>   da prévia, depois apagada). Os PDFs continuam em `documentos/`, intactos, para a futura área do corretor. Os 301
+>   dos PDFs do WordPress antigo saíram do `seo.json`.
+> - **Benefícios:** sem regiões e só 10 convênios (CBCor, Socium, Assessoria jurídica, Multicálculo, ENS+, Cartão do
+>   Empresário, Sesc, Senac, Uniodonto, Oxxy) em 3 categorias; os 18 outros ficam em `_removidos_em_12_12_2026` no
+>   `convenios.json`, com os dados completos. O gerador não mostra os atalhos quando há um grupo só. Oxxy: texto novo
+>   do jurídico ("O responsável técnico da corretora associada é o detentor do seguro...") e coberturas de
+>   **R$ 15.797,51**. Cartão do Empresário: **R$ 20,00 anuais por usuário** em todo lugar (Home, Benefícios, página e
+>   e-mail). Link "Serviços do Sesc SC" (https://www.sesc-sc.com.br/servicos/) nos cartões do Sesc e na página do Cartão.
+> - **Cartão do Empresário = cadastro do Sesc, um formulário por pessoa** (campos da lista do cliente): titular ou
+>   dependente (dependente informa o titular e a categoria), PF ou PJ (PJ anexa o contrato social), dados pessoais,
+>   contato, endereço, foto e cópia do CPF. "Cadastrar outra pessoa" depois do envio já traz endereço, contato e titular.
+>   `formulario.js` ganhou `data-se="campo=valor"` (bloco condicional: escondido = desativado, não valida nem envia),
+>   `data-manter` e a regra `nascimento_qualquer` (dependente pode ser criança). Limite de 20 envios/h por IP só nesse
+>   formulário (os outros seguem com 5).
+> - **Destinos de e-mail:** Ouvidoria → gerencia@sincor-sc.com.br; **Fale Conosco** (página nova `contato.html`, texto
+>   e campos da página Contato do original, com a mensagem obrigatória) → gerencia@ e administrativo@; os demais →
+>   administrativo@. Mapa em `$DESTINOS` no `enviar-solicitacao.php`; o `destino` do `sincor-smtp.php` continua só para teste.
+> - **A confirmar com o cliente:** listas de opções do cadastro do Sesc (categorias de dependente, escolaridade e faixas
+>   de renda; o site do Sesc SC não abre do nosso ambiente), "corretora associada" × "associado" no texto da Oxxy, e a
+>   nota "valores em vigor na apólice vigente desde 01/11/2014".
+
 Fase atual: **site oficial em construção em `site/`** (HTML + Tailwind compilado + PHP na Hostinger, sem banco de dados
 por enquanto), publicado na prévia `lightcoral-dolphin-948661.hostingersite.com`, que o Richard manda ao cliente a cada
 entrega. O conteúdo chega aos poucos; cada material novo entra quando o cliente envia. As versões abaixo (`prototipo/`)
@@ -489,7 +517,7 @@ prototipo/
 3. Acesso à hospedagem atual e ao DNS (hoje com a Guerra Comunicação)
 4. ~~URLs oficiais das redes sociais~~ (feito em 11/11)
 5. Conteúdo das páginas internas (ou autorização para reaproveitar o atual)
-6. Nomes dos Diretores Regionais (o original só lista as 9 regiões); confirmar se as "Comissões Técnicas" da Home existem; seguradoras parceiras
+6. Nomes dos Diretores Regionais (o original só lista as 9 regiões); Comissões Técnicas (ocultas até serem definidas); seguradoras parceiras
 7. Regras da votação Melhores do Ano
 8. Base de associados (formato e campos) para importação
 9. Decisão sobre banco de dados e hospedagem do sistema

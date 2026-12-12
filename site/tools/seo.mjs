@@ -56,7 +56,7 @@ function dadosEstruturados(p) {
   if (p.indexar === false) return null;
   const grafo = p.url === '/'
     ? [organizacao(), { '@type': 'WebSite', '@id': abs('/#site'), url: abs('/'), name: site.nome, inLanguage: 'pt-BR', publisher: { '@id': ORG_ID } }]
-    : [{ '@type': 'WebPage', '@id': abs(p.url), url: abs(p.url), name: p.titulo, description: p.descricao, inLanguage: 'pt-BR', isPartOf: { '@id': abs('/#site') }, publisher: { '@id': ORG_ID } }, trilha(p)];
+    : [{ '@type': p.tipo || 'WebPage', '@id': abs(p.url), url: abs(p.url), name: p.titulo, description: p.descricao, inLanguage: 'pt-BR', isPartOf: { '@id': abs('/#site') }, publisher: { '@id': ORG_ID } }, trilha(p)];
   return { '@context': 'https://schema.org', '@graph': grafo };
 }
 

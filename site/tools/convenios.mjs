@@ -1,5 +1,6 @@
 // Monta a lista de beneficios.html a partir de tools/convenios.json (texto do site original, só a ortografia corrigida).
-// Marcadores: <!-- conv:nav --> (atalhos por região) e <!-- conv:lista --> (grupos, categorias e cartões).
+// Marcadores: <!-- conv:nav --> (atalhos por região, só quando há mais de um grupo) e <!-- conv:lista --> (grupos,
+// categorias e cartões). Desde 12/12/2026 a página tem um grupo só (o cliente pediu para tirar as regiões).
 // Uso: node tools/convenios.mjs   (depois: cd tools && npm run publicar)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -99,6 +100,7 @@ ${p.detalhes.map((b, i) => detalhe(b, p.id, i)).join('\n')}
 const contar = (g) => g.categorias.reduce((n, c) => n + c.parceiros.length, 0);
 
 function nav() {
+  if (dados.grupos.length < 2) return '\n        ';
   return `
         <nav class="conv-nav" aria-label="Convênios por região">
           <ul>

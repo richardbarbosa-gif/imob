@@ -1,4 +1,4 @@
-// Só da Home: carrossel de destaques, notícias, regiões e comissões
+// Só da Home: carrossel de destaques, notícias e regiões (as comissões saíram em 12/12/2026, a pedido do cliente)
 // Notícias Dinâmicas (CMS)
 const newsItems = [
   {
@@ -60,12 +60,6 @@ function filterNews(cat) {
 }
 
 document.getElementById('globalSearchInput')?.addEventListener('input', e => renderNews('all', e.target.value));
-
-function filterComm(v) {
-  document.querySelectorAll('#commContainer > div').forEach(d => {
-    d.classList.toggle('hidden', v !== 'all' && d.dataset.c !== v);
-  });
-}
 
 // Destaques (banners de campanha): a barra dourada é o relógio da troca; pausar a animação pausa a troca
 (function initBanners(root) {

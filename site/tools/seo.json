@@ -1,5 +1,5 @@
 {
-  "_como_usar": "Fonte única do SEO do site. tools/seo.mjs (roda no `npm run publicar`) escreve, em cada página, o bloco entre <!-- seo:head --> e <!-- /seo:head --> (title, description, canonical, Open Graph, Twitter, ícones e JSON-LD), gera sitemap.xml e robots.txt e o bloco de redirecionamentos do .htaccess. Página nova = uma entrada em 'paginas' (o script falha se faltar). Título até ~60 caracteres; descrição até ~160. 'pai' monta a trilha (BreadcrumbList). Redirecionamentos: 301 = definitivo; 302 = provisório, para páginas do site antigo que ainda não existem aqui (trocar para a página nova quando ela existir).",
+  "_como_usar": "Fonte única do SEO do site. tools/seo.mjs (roda no `npm run publicar`) escreve, em cada página, o bloco entre <!-- seo:head --> e <!-- /seo:head --> (title, description, canonical, Open Graph, Twitter, ícones e JSON-LD), gera sitemap.xml e robots.txt e o bloco de redirecionamentos do .htaccess. Página nova = uma entrada em 'paginas' (o script falha se faltar); 'tipo' opcional troca o @type do JSON-LD (ex.: ContactPage). Título até ~60 caracteres; descrição até ~160. 'pai' monta a trilha (BreadcrumbList). Redirecionamentos: 301 = definitivo; 302 = provisório, para páginas do site antigo que ainda não existem aqui (trocar para a página nova quando ela existir).",
   "site": {
     "dominio": "https://sincor-sc.com.br",
     "nome": "Sincor SC",
@@ -26,7 +26,7 @@
     { "arquivo": "quem-somos.html", "url": "/quem-somos", "nome": "Quem somos", "titulo": "Quem somos: história e galeria dos presidentes | Sincor SC", "descricao": "A história do Sincor SC desde 1961, da fundação em Itajaí à sede em Blumenau, a galeria dos presidentes, missão, visão e princípios do sindicato." },
     { "arquivo": "diretoria.html", "url": "/diretoria", "nome": "Diretoria", "titulo": "Diretoria, conselho fiscal e delegados | Sincor SC", "descricao": "Conheça a Diretoria do Sincor SC: diretoria executiva, suplentes, conselho fiscal, delegados junto à Fenacor, assessoria jurídica e diretores regionais." },
     { "arquivo": "convencoes-coletivas.html", "url": "/convencoes-coletivas", "nome": "Convenções coletivas", "titulo": "Convenções coletivas de 2017 a 2026 | Sincor SC", "descricao": "Convenções coletivas e resumos de Blumenau, Florianópolis e Joinville de 2017 a 2026, publicados pelo Sincor SC. Consulte e baixe os PDFs." },
-    { "arquivo": "beneficios.html", "url": "/beneficios", "nome": "Convênios e benefícios", "titulo": "Convênios e benefícios para associados | Sincor SC", "descricao": "Convênios do Sincor SC para corretores associados: seguro de vida, Uniodonto, ENS, Multicálculo, consultorias, saúde e convênios regionais em SC." },
+    { "arquivo": "beneficios.html", "url": "/beneficios", "nome": "Convênios e benefícios", "titulo": "Convênios e benefícios para associados | Sincor SC", "descricao": "Convênios do Sincor SC para corretores associados: seguro de vida, Uniodonto, ENS+, Multicálculo, Sesc e Senac, CBCor, contabilidade e assessoria jurídica." },
     { "arquivo": "multicalculo.html", "url": "/multicalculo", "nome": "Multicálculo Sincor SC", "pai": "/beneficios", "titulo": "Multicálculo Sincor SC: planos a partir de R$ 69,90", "descricao": "Plataforma de multicálculo e gestão operacional exclusiva para associados do Sincor SC, com planos a partir de R$ 69,90 por mês. Veja e solicite." },
     { "arquivo": "cartao-do-empresario.html", "url": "/cartao-do-empresario", "nome": "Cartão do Empresário", "pai": "/beneficios", "titulo": "Cartão do Empresário: Sesc e Senac | Sincor SC", "descricao": "Corretor associado ao Sincor SC tem o Cartão do Empresário da FecomércioSC, com os benefícios do Sesc e do Senac para sócios e dependentes." },
     { "arquivo": "selo-corretor-associado.html", "url": "/selo-corretor-associado", "nome": "Selo Corretor Associado", "titulo": "Selo Corretor Associado | Sincor SC", "descricao": "Solicite o selo de associado do Sincor SC para usar no site, nas mídias sociais, em correspondências e no cartão de visita da sua corretora." },
@@ -35,6 +35,7 @@
     { "arquivo": "seja-associado-pessoa-juridica.html", "url": "/seja-associado-pessoa-juridica", "nome": "Pessoa Jurídica", "pai": "/seja-associado", "titulo": "Ficha de adesão: Pessoa Jurídica | Sincor SC", "descricao": "Preencha a ficha de adesão de Pessoa Jurídica do Sincor SC, sindicato dos corretores de seguros de Santa Catarina, e envie on-line." },
     { "arquivo": "eventos.html", "url": "/eventos", "nome": "Eventos", "titulo": "Eventos para corretores de seguros em SC | Sincor SC", "descricao": "Confira a data dos próximos eventos relacionados aos corretores de seguros e as fotos dos eventos realizados pelo Sincor SC." },
     { "arquivo": "revistas.html", "url": "/revistas", "nome": "Revistas", "titulo": "Revistas do Sincor SC: leia as edições on-line", "descricao": "Leia a versão on-line das revistas do Sincor SC: a edição mais recente, as edições anteriores e as publicações especiais." },
+    { "arquivo": "contato.html", "url": "/contato", "nome": "Fale Conosco", "tipo": "ContactPage", "titulo": "Fale Conosco | Sincor SC", "descricao": "Fale com o Sincor SC: formulário de contato, telefone (47) 3326-8894, e-mail e endereço da sede em Blumenau/SC." },
     { "arquivo": "ouvidoria.html", "url": "/ouvidoria", "nome": "Ouvidoria", "titulo": "Ouvidoria do corretor de seguros | Sincor SC", "descricao": "Ouvidoria do Sincor SC: o corretor registra as dificuldades encontradas junto às seguradoras, que servem de pauta para os encontros com os seguradores." },
     { "arquivo": "politica-de-privacidade.html", "url": "/politica-de-privacidade", "nome": "Política de Privacidade", "titulo": "Política de Privacidade | Sincor SC", "descricao": "Política de Privacidade do Sincor SC: como tratamos os dados pessoais dos usuários do site, de acordo com a LGPD.", "prioridade": "0.3" },
     { "arquivo": "404.html", "url": "/404", "nome": "Página não encontrada", "titulo": "Página não encontrada | Sincor SC", "descricao": "A página procurada não existe ou mudou de endereço. Veja os principais conteúdos do Sincor SC.", "indexar": false }
@@ -44,9 +45,9 @@
     ["/diretoria/", "/diretoria", 301],
     ["/convencoes-coletivas/", "/convencoes-coletivas", 301],
     ["/beneficios/", "/beneficios", 301],
-    ["/convenios-estaduais/", "/beneficios#estaduais", 301],
-    ["/convenios-regionais-oeste/", "/beneficios#oeste", 301],
-    ["/convenios-regionais-vale-do-itajai/", "/beneficios#vale-do-itajai", 301],
+    ["/convenios-estaduais/", "/beneficios", 301],
+    ["/convenios-regionais-oeste/", "/beneficios", 301],
+    ["/convenios-regionais-vale-do-itajai/", "/beneficios", 301],
     ["/eventos/", "/eventos", 301],
     ["/associe-se/", "/seja-associado", 301],
     ["/associe-se-pessoa-fisica/", "/seja-associado-pessoa-fisica", 301],
@@ -59,10 +60,7 @@
     ["/pagina-exemplo/", "/", 301],
     ["/noticias/", "/#noticias", 302],
     ["/sincor-sc-tv/", "/#tv", 302],
-    ["/contato/", "/#visite", 302],
     ["/links-uteis/", "/", 302],
-    ["/wp-content/uploads/2024/08/ESTATUTO-SOCIAL-AGE_20190819_Sincor_SC.pdf", "/documentos/ESTATUTO-SOCIAL-AGE_20190819_Sincor_SC.pdf", 301],
-    ["/wp-content/uploads/2024/08/Regimento_Interno-Sincor_SC.pdf", "/documentos/Regimento_Interno-Sincor_SC.pdf", 301],
     ["/wp-content/uploads/2026/08/APRESENTACAO-DO-MULTICALCULO-SINCOR-24_07_2026-2.pdf", "/documentos/APRESENTACAO-DO-MULTICALCULO-SINCOR-24_07_2026-2.pdf", 301],
     ["/wp-content/uploads/2024/08/prev-f-088-sincorproposta-vgbl-madrid-i-com-protecao-familiar-032015.pdf", "/documentos/prev-f-088-sincorproposta-vgbl-madrid-i-com-protecao-familiar-032015.pdf", 301],
     ["/wp-content/uploads/2020/01/prev-f-088-sincorproposta-vgbl-madrid-i-com-protecao-familiar-032015.pdf", "/documentos/prev-f-088-sincorproposta-vgbl-madrid-i-com-protecao-familiar-032015.pdf", 301]
