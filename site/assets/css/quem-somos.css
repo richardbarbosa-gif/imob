@@ -127,3 +127,13 @@ html.galeria-zoom-aberta { overflow: hidden; }
   .quadro__luz, .quadro__moldura::after, .quadro__lupa { transition: none; }
   .galeria-zoom[open] .galeria-zoom__fig { animation: none; }
 }
+
+/* Página própria da galeria (galeria-dos-presidentes.html): a parede abre a página, com a trilha no alto.
+   Aqui ela está na primeira tela, então não usa content-visibility (o título é o h1 e o LCP). */
+.galeria--pagina .galeria__parede { padding-top: clamp(1.25rem, .9rem + 1.5vw, 2rem); content-visibility: visible; }
+.galeria__trilha { margin-bottom: clamp(2.25rem, 1.75rem + 2vw, 3.5rem); }
+/* No celular o título quebra sempre no mesmo ponto: com a fonte provisória ele cabia numa linha e, quando a Cinzel
+   chegava, passava a duas e empurrava os quadros (CLS). */
+@media (max-width: 767px) { .galeria__linha { display: block; } }
+/* Mesmo motivo no texto de abertura: até 383 px ele ocupa 3 linhas com a fonte do site (2 com a provisória). */
+@media (max-width: 383px) { .galeria--pagina .galeria__lead { min-height: 4.8em; } }

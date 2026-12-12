@@ -341,6 +341,14 @@ digital (tirado da Home, dos menus e da tabela PF × PJ).
 >   (inclusive de dependentes) são encaminhados ao Sesc SC e à FecomércioSC só para o cadastro, a emissão do cartão e os
 >   benefícios, e passam a seguir também as políticas dessas instituições; data de atualização no fim do texto. O aceite
 >   do formulário do Cartão avisa o repasse no momento do envio, e o e-mail ao Sindicato registra esse aceite.
+> - **Galeria dos presidentes com página própria (12/12):** `galeria-dos-presidentes.html` (`/galeria-dos-presidentes`),
+>   item "Galeria dos Presidentes" no menu Sobre Nós (desktop e celular), logo abaixo de Quem Somos. **A galeria
+>   continua em Quem somos** (pedido do Richard: não tirar de lá). As duas páginas saem do mesmo `presidentes.json`
+>   pelo `institucional.mjs`: na página própria a parede abre a página (trilha no alto, título é o h1, placas em h2,
+>   1º quadro com `fetchpriority="high"`). CSS só em `quem-somos.css` (classes `galeria--pagina`, `galeria__trilha`,
+>   `galeria__linha`); Quem somos saiu idêntico pixel a pixel. O título quebra sempre em "Galeria dos / presidentes"
+>   abaixo de 768 px e o texto de abertura reserva 3 linhas até 383 px: sem isso, a troca da fonte provisória pela
+>   Cinzel/Jakarta empurrava os quadros (CLS 0,049 → 0). Lighthouse celular na prévia: 96 a 98, LCP 2,0 a 2,3 s.
 > - **A confirmar com o cliente:** listas de opções do cadastro do Sesc (categorias de dependente, escolaridade e faixas
 >   de renda; o site do Sesc SC não abre do nosso ambiente), "corretora associada" × "associado" no texto da Oxxy, e a
 >   nota "valores em vigor na apólice vigente desde 01/11/2014".

@@ -2,6 +2,7 @@
 //   diretoria.html            <- tools/diretoria.json   (marcador <!-- inst:diretoria -->)
 //   convencoes-coletivas.html <- tools/convencoes.json  (marcadores <!-- inst:anos-nav --> e <!-- inst:convencoes -->)
 //   quem-somos.html           <- tools/presidentes.json (marcador <!-- inst:presidentes -->, galeria dos presidentes)
+//   galeria-dos-presidentes.html <- o mesmo JSON (mesma galeria, página própria; placas em h2, 1º quadro com prioridade)
 // Uso: node tools/institucional.mjs   (depois: node tools/versionar.mjs)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -133,11 +134,13 @@ ${reg.regioes.map((r) => `          <li>${esc(r)}</li>`).join('\n')}
       `;
 }
 
-// ---------- Quem somos: galeria dos presidentes ----------
+// ---------- Galeria dos presidentes (Quem somos e página própria) ----------
+// nivel: h3 em Quem somos (abaixo do h2 da galeria); h2 na página própria (o título da galeria é o h1).
+// imediatos: quadros que já aparecem na primeira tela e não devem esperar o lazy loading.
 const LUPA = '<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path stroke-linecap="round" d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg>';
-function presidentes() {
+function presidentes({ nivel = 'h3', imediatos = 0 } = {}) {
   const d = ler('tools/presidentes.json');
-  const itens = d.presidentes.map((p) => {
+  const itens = d.presidentes.map((p, i) => {
     const base = `imagens/presidentes/${p.foto}`;
     for (const w of [400, 720, 1440]) {
       if (!fs.existsSync(path.join(root, `${base}-${w}.webp`))) throw new Error(`Quadro não encontrado: ${base}-${w}.webp`);
@@ -148,11 +151,11 @@ function presidentes() {
               <figure class="quadro__fig">
                 <span class="quadro__luz" aria-hidden="true"></span>
                 <a class="quadro__moldura" href="${base}-1440.webp" data-quadro>
-                  <img class="quadro__arte" src="${base}-720.webp" srcset="${base}-400.webp 400w, ${base}-720.webp 720w" sizes="(min-width: 1280px) 368px, (min-width: 1024px) calc((100vw - 9rem) / 3), (min-width: 640px) calc((100vw - 6.5rem) / 2), calc(100vw - 3.5rem)" width="720" height="456" alt="Quadro de homenagem a ${esc(p.nome)}" loading="lazy" decoding="async">
+                  <img class="quadro__arte" src="${base}-720.webp" srcset="${base}-400.webp 400w, ${base}-720.webp 720w" sizes="(min-width: 1280px) 368px, (min-width: 1024px) calc((100vw - 9rem) / 3), (min-width: 640px) calc((100vw - 6.5rem) / 2), calc(100vw - 3.5rem)" width="720" height="456" alt="Quadro de homenagem a ${esc(p.nome)}"${i < imediatos ? (i === 0 ? ' fetchpriority="high"' : '') : ' loading="lazy"'} decoding="async">
                   <span class="quadro__lupa">${LUPA}</span><span class="sr-only">, ampliar</span>
                 </a>
                 <figcaption class="quadro__placa">${selo}
-                  <h3 class="quadro__nome">${esc(p.nome)}</h3>
+                  <${nivel} class="quadro__nome">${esc(p.nome)}</${nivel}>
                   <p class="quadro__periodo"><span class="sr-only">Presidente de </span>${esc(p.periodo)}</p>
                 </figcaption>
               </figure>
@@ -166,6 +169,7 @@ ${itens}
 }
 
 aplicar('quem-somos.html', { presidentes: presidentes() });
+aplicar('galeria-dos-presidentes.html', { presidentes: presidentes({ nivel: 'h2', imediatos: 1 }) });
 aplicar('diretoria.html', { diretoria: diretoria() });
 aplicar('index.html', { 'home-diretoria': homeDiretoria() });
 const c = convencoes();
