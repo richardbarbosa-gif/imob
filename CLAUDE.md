@@ -286,6 +286,27 @@ digital (tirado da Home, dos menus e da tabela PF × PJ).
 >   302 de `/noticias/`, `/sincor-sc-tv/`, `/contato/` e `/links-uteis/` quando essas páginas existirem; tirar as fotos
 >   de banco (Unsplash) dos cartões "Acesso rápido" e da TV na Home.
 
+> **Quem somos: história nova e Galeria dos presidentes (12/12):**
+> - Material do cliente na pasta **"Sincor alterações"** do Drive do Richard: Word com o texto "Luta e vanguarda na
+>   construção da história" e os quadros dos 9 presidentes (8 JPG + 1 PDF de impressão do Afonso; o quadro do Priess
+>   veio duplicado). O texto do Word **substituiu "Nossa história"** (só português corrigido); Missão, Visão, Princípios
+>   e Veja também continuam como estavam. O título do Word virou o h2 da seção.
+> - **Galeria dos presidentes** (`#presidentes`), logo depois da história: parede azul de salão de honra, luminária e
+>   facho de luz por quadro (as luzes "acendem" ao entrar na tela; sem JS ou com "reduzir movimento", já acesas),
+>   moldura dourada e placa de latão com nome e período **em texto** (SEO e leitor de tela). Clique amplia o quadro num
+>   `<dialog>` nativo (setas do teclado, deslizar no celular, Esc fecha e devolve o foco).
+> - **Fonte única: `site/tools/presidentes.json`** + `node site/tools/institucional.mjs` (marcador
+>   `<!-- inst:presidentes -->`). Quadros em `imagens/presidentes/<nome>-{400,720,1440}.webp`, gerados por
+>   `tools/presidentes.py` (recorta só a área creme, mesma proporção, sem metadados; ~27 KB na grade, ≤ 106 KB ampliado).
+> - CSS e JS **só desta página**: `assets/css/quem-somos.css` e `assets/js/galeria.js`. O `paginas.css` ficou intacto,
+>   então as outras 14 páginas não mudaram nem no código (comparação pixel a pixel: 30 de 30 capturas idênticas).
+> - **A confirmar com o cliente:** (1) Afonso Luiz Coelho Filho: o quadro diz **2022 a 2025** e o Word diz **2021 a 2025**
+>   (a placa segue o quadro, que aparece ao lado); (2) no Word está "SATANISLAU RODACKI": publicado como **Stanislau**
+>   Rodacki (erro de digitação evidente); (3) "obteve o primeiro de habilitação profissional": faltava uma palavra,
+>   entrou "título de habilitação" (termo da Lei 4.594); (4) "JOSE ALBERTO KUEGER" (uma vez) publicado como Krueger,
+>   como no quadro e no resto do texto; (5) o quadro do Afonso tem outro padrão gráfico (fonte, foto em cinza, creme mais
+>   amarelado): se o designer tiver a versão no padrão dos outros 8, é só trocar o arquivo e rodar `presidentes.py`.
+
 Fase atual: **site oficial em construção em `site/`** (HTML + Tailwind compilado + PHP na Hostinger, sem banco de dados
 por enquanto), publicado na prévia `lightcoral-dolphin-948661.hostingersite.com`, que o Richard manda ao cliente a cada
 entrega. O conteúdo chega aos poucos; cada material novo entra quando o cliente envia. As versões abaixo (`prototipo/`)
@@ -330,8 +351,8 @@ clínica. Direção de arte única: maquete branca, detalhes dourados, base laqu
 **Site oficial (`site/`):**
 - `cd site/tools && npm install` (uma vez por sessão nova) e, **antes de cada publicação**, `npm run publicar`
   (compila `assets/css/tailwind.css` e versiona CSS/JS com `?v=<hash>`).
-- Cabeçalho/rodapé: `node site/tools/sync-layout.mjs`; revistas: `node site/tools/revistas.mjs`; diretoria e
-  convenções: `node site/tools/institucional.mjs`.
+- Cabeçalho/rodapé: `node site/tools/sync-layout.mjs`; revistas: `node site/tools/revistas.mjs`; diretoria,
+  convenções e galeria dos presidentes: `node site/tools/institucional.mjs`.
 - SEO (title, description, OG, JSON-LD, sitemap, robots, redirecionamentos): edite `site/tools/seo.json`; o
   `npm run publicar` roda `seo.mjs`. Convênios: `node site/tools/convenios.mjs`.
 - **Publicar o `.htaccess` exige teste antes** numa pasta temporária da prévia: erro nele derruba o site inteiro.

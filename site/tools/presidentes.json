@@ -1,0 +1,15 @@
+{
+ "_fonte": "Galeria dos presidentes da página Quem somos. Nomes e períodos como estão nos quadros enviados pelo cliente (pasta 'Sincor alterações' do Drive, 12/12/2026); ordem e selos ('Fundador', 'Presidente atual') do texto 'Quem somos' do mesmo envio. Quadros em imagens/presidentes/<foto>-{400,720,1440}.webp, gerados por tools/presidentes.py. Para atualizar: edite aqui e rode node site/tools/institucional.mjs.",
+ "_conferir_com_o_cliente": "Afonso Luiz Coelho Filho: o quadro diz 2022 a 2025 e o texto do Word diz 2021 a 2025 (aqui segue o quadro, que aparece ao lado).",
+ "presidentes": [
+  { "nome": "Carlos Fernando Priess", "periodo": "1961 a 1963", "foto": "carlos-fernando-priess", "selo": "Fundador" },
+  { "nome": "José Alberto Krueger", "periodo": "1964 a 1968", "foto": "jose-alberto-krueger" },
+  { "nome": "Bertoldo Neitzel", "periodo": "1968 a 1970", "foto": "bertoldo-neitzel" },
+  { "nome": "Guido Magnani", "periodo": "1970 a 1986", "foto": "guido-magnani" },
+  { "nome": "Anísio Rausch", "periodo": "1986 a 1989", "foto": "anisio-rausch" },
+  { "nome": "Cláudio Simão", "periodo": "1989 a 2005", "foto": "claudio-simao" },
+  { "nome": "Odair Roders", "periodo": "2006 a 2013", "foto": "odair-roders" },
+  { "nome": "Auri Bertelli", "periodo": "2014 a 2021", "foto": "auri-bertelli", "selo": "Presidente atual" },
+  { "nome": "Afonso Luiz Coelho Filho", "periodo": "2022 a 2025", "foto": "afonso-luiz-coelho-filho" }
+ ]
+}
