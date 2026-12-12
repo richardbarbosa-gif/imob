@@ -1,5 +1,5 @@
 // Galeria dos presidentes (Quem somos).
-// 1) As luzes dos quadros (luminária de latão sobre cada moldura) "acendem" em sequência quando a galeria
+// 1) As luzes dos quadros (luz vinda de cima sobre cada moldura) "acendem" em sequência quando a galeria
 //    entra na tela (só opacidade; sem JS ou com "reduzir movimento", as luzes já ficam acesas).
 // 2) Clique no quadro abre a versão grande num <dialog> nativo, com anterior/próximo (setas do teclado e
 //    deslizar no celular). Sem JS, ou em navegador sem <dialog>, o link abre a imagem grande.

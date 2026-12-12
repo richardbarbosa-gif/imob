@@ -2,8 +2,8 @@
 /* ==========================================================================
    Quem somos: texto da história (12/12/2026) e Galeria dos presidentes
    Tom de memorial (comemorativo, sem luto: há presidentes vivos, inclusive o atual): parede azul fosca,
-   inscrição "1961 – 2026" entre ramos de louro, luminária de quadro em latão sobre cada moldura de ouro
-   velho e placa de bronze fundido com letras em relevo.
+   inscrição "1961 – 2026" entre ramos de louro, luz vinda de cima sobre cada moldura de ouro velho e placa de
+   bronze fundido com letras em relevo. (A luminária de latão sobre o quadro saiu a pedido do Richard em 12/12.)
    Os quadros são a arte do cliente (imagens/presidentes); nome e período também vão em texto na placa.
    ========================================================================== */
 .qs-historia { max-width: 68ch; }
@@ -35,20 +35,17 @@
 }
 @media (min-width: 1024px) { .galeria__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem 2.75rem; } }
 
-.quadro { position: relative; padding-top: 34px; }
+.quadro { position: relative; padding-top: 22px; }
 .quadro__fig { position: relative; margin: 0; }
-/* Luminária de quadro em latão, presa no alto da moldura: cúpula (::before) e haste (::after) */
-.quadro__fig::before { content: ""; position: absolute; z-index: 3; top: -27px; left: 50%; width: clamp(118px, 46%, 176px); height: 13px; transform: translateX(-50%); border-radius: 3px 3px 7px 7px / 3px 3px 6px 6px; background: linear-gradient(180deg, #f4dda2 0%, #c99b4b 36%, #8a6224 70%, #4f370f 100%); box-shadow: 0 0 0 1px rgb(40 26 4 / .6), inset 0 1px 0 rgb(255 246 214 / .75), inset 0 -2px 0 #ffe6ad, 0 3px 6px -2px rgb(0 0 0 / .5); }
-.quadro__fig::after { content: ""; position: absolute; z-index: 2; top: -15px; left: 50%; width: 6px; height: 16px; margin-left: -3px; border-radius: 1px 1px 0 0; background: linear-gradient(90deg, #5e410f 0%, #e3bf78 50%, #5e410f 100%); box-shadow: 0 0 0 1px rgb(40 26 4 / .45); }
 
-/* Luz: claridade na parede em volta da luminária (o quadro em si recebe a luz no ::before da moldura) */
+/* Luz: claridade na parede acima do quadro (o quadro em si recebe a luz no ::before da moldura) */
 .quadro__luz { position: absolute; z-index: 0; top: -78px; left: -14%; right: -14%; height: 170px; pointer-events: none; background: radial-gradient(ellipse 42% 46% at 50% 46%, rgb(255 226 160 / .46) 0%, rgb(255 226 160 / .17) 45%, transparent 76%); opacity: .8; transition: opacity 1.3s ease; }
 
 /* Moldura de ouro velho, com filete azul por dentro (box-shadow da arte) */
 .quadro__moldura { position: relative; z-index: 1; display: block; padding: 7px; border-radius: 2px; background: radial-gradient(ellipse 34% 26px at 50% 0, rgb(255 244 214 / .55), transparent), linear-gradient(135deg, #e6cc8e 0%, #aa7e36 22%, #d8b36d 46%, #7a5520 72%, #c9a05a 100%); box-shadow: 0 0 0 1px #3a2708, inset 0 0 0 1px rgb(255 240 205 / .5), inset 0 2px 0 rgb(255 236 190 / .35), 0 28px 40px -18px rgb(0 0 0 / .85), 0 8px 14px -8px rgb(0 0 0 / .6); }
 @media (min-width: 1024px) { .quadro__moldura { padding: 9px; } }
 .quadro__arte { display: block; width: 100%; height: auto; aspect-ratio: 720 / 456; background: #e9e2cf; box-shadow: 0 0 0 2px #0a1f45; }
-/* ::before: a luz da luminária caindo de cima sobre o quadro + reflexo do vidro.
+/* ::before: a luz caindo de cima sobre o quadro + reflexo do vidro.
    ::after: penumbra antes de a luz acender (só opacidade) */
 .quadro__moldura::before,
 .quadro__moldura::after { content: ""; position: absolute; inset: 7px; pointer-events: none; }

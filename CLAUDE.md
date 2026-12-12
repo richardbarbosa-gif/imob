@@ -294,8 +294,9 @@ digital (tirado da Home, dos menus e da tabela PF × PJ).
 > - **Galeria dos presidentes** (`#presidentes`), logo depois da história, **em tom de memorial** (pedido do Richard em
 >   12/12; comemorativo, **sem luto**: o presidente atual e o anterior estão vivos, então nada de fita preta, vela, cruz
 >   ou "in memoriam"): parede azul fosca com grão, inscrição "1961 – 2026" entre dois ramos de louro (SVG inline),
->   luminária de quadro em latão presa no alto de cada moldura (as luzes "acendem" em sequência ao entrar na tela; sem
->   JS ou com "reduzir movimento", já acesas; no hover o quadro não pula, a luz fica mais forte), moldura de ouro velho
+>   claridade vinda de cima sobre cada quadro (as luzes "acendem" em sequência ao entrar na tela; sem JS ou com
+>   "reduzir movimento", já acesas; no hover o quadro não pula, a luz fica mais forte; a luminária de latão sobre o
+>   quadro **saiu a pedido do Richard**, não recolocar), moldura de ouro velho
 >   e placa de bronze fundido com nome e período **em texto** (SEO e leitor de tela); "Fundador" e "Presidente atual"
 >   gravados na placa. Clique amplia o quadro num `<dialog>` nativo (setas do teclado, deslizar no celular, Esc fecha e
 >   devolve o foco).
