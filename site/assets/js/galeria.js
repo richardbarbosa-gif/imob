@@ -1,6 +1,6 @@
 // Galeria dos presidentes (Quem somos).
-// 1) As luzes dos quadros "acendem" quando a galeria entra na tela (só opacidade; sem JS ou com
-//    "reduzir movimento", as luzes já ficam acesas).
+// 1) As luzes dos quadros (luminária de latão sobre cada moldura) "acendem" em sequência quando a galeria
+//    entra na tela (só opacidade; sem JS ou com "reduzir movimento", as luzes já ficam acesas).
 // 2) Clique no quadro abre a versão grande num <dialog> nativo, com anterior/próximo (setas do teclado e
 //    deslizar no celular). Sem JS, ou em navegador sem <dialog>, o link abre a imagem grande.
 // Só lê texto do próprio HTML e escreve com textContent.
@@ -22,8 +22,11 @@
         return;
       }
       if (visivel) {
+        // acende em sequência; o atraso de cada quadro só vale enquanto acende (depois o hover responde na hora)
+        lista.classList.add('is-acendendo');
         lista.classList.remove('is-apagada');
         io.disconnect();
+        setTimeout(() => lista.classList.remove('is-acendendo'), 3000);
       }
     }, { rootMargin: '0px 0px -18% 0px' });
     io.observe(lista);

@@ -291,10 +291,14 @@ digital (tirado da Home, dos menus e da tabela PF × PJ).
 >   construção da história" e os quadros dos 9 presidentes (8 JPG + 1 PDF de impressão do Afonso; o quadro do Priess
 >   veio duplicado). O texto do Word **substituiu "Nossa história"** (só português corrigido); Missão, Visão, Princípios
 >   e Veja também continuam como estavam. O título do Word virou o h2 da seção.
-> - **Galeria dos presidentes** (`#presidentes`), logo depois da história: parede azul de salão de honra, luminária e
->   facho de luz por quadro (as luzes "acendem" ao entrar na tela; sem JS ou com "reduzir movimento", já acesas),
->   moldura dourada e placa de latão com nome e período **em texto** (SEO e leitor de tela). Clique amplia o quadro num
->   `<dialog>` nativo (setas do teclado, deslizar no celular, Esc fecha e devolve o foco).
+> - **Galeria dos presidentes** (`#presidentes`), logo depois da história, **em tom de memorial** (pedido do Richard em
+>   12/12; comemorativo, **sem luto**: o presidente atual e o anterior estão vivos, então nada de fita preta, vela, cruz
+>   ou "in memoriam"): parede azul fosca com grão, inscrição "1961 – 2026" entre dois ramos de louro (SVG inline),
+>   luminária de quadro em latão presa no alto de cada moldura (as luzes "acendem" em sequência ao entrar na tela; sem
+>   JS ou com "reduzir movimento", já acesas; no hover o quadro não pula, a luz fica mais forte), moldura de ouro velho
+>   e placa de bronze fundido com nome e período **em texto** (SEO e leitor de tela); "Fundador" e "Presidente atual"
+>   gravados na placa. Clique amplia o quadro num `<dialog>` nativo (setas do teclado, deslizar no celular, Esc fecha e
+>   devolve o foco).
 > - **Fonte única: `site/tools/presidentes.json`** + `node site/tools/institucional.mjs` (marcador
 >   `<!-- inst:presidentes -->`). Quadros em `imagens/presidentes/<nome>-{400,720,1440}.webp`, gerados por
 >   `tools/presidentes.py` (recorta só a área creme, mesma proporção, sem metadados; ~27 KB na grade, ≤ 106 KB ampliado).
